@@ -1,0 +1,12 @@
+eclipse.preferences.version=1
+ldfile.code.location=FLASH
+ldfile.flash.Origin=0x08000000
+ldfile.flash.length=64
+ldfile.ram.Origin=0x20000000
+ldfile.ram.length=8
+ldfile.src.path=E\:\\GD32EmbeddedBuilder_v1.5.6_Rel\\GD32EmbeddedBuilder\\plugins\\com.gigadevice.templatefwlib.arm.gd32f3x0_1.0.0.202512031723\\Firmware\\gd32f3x0_flash.ld
+ldfile.stack.Origin=0x20001000
+ldfile.stack.length=1
+ldfile.target.path=E\:\\GD32EmbeddedBuilder_v1.5.6_Rel\\GD32EmbeddedBuilder\\workspace\\boat2\\ldscripts\\gd32f3x0_flash.ld
+mcu.target=GD32F330C8T6
+mcu.target.svd=gd32f3x0.svd

@@ -1,0 +1,128 @@
+FileVersion=1
+MCUPartNo=GD32F330C8T6
+FwlibType=HAL
+
+[<PeriandPinContent>]
+PINOUT.PERIPHERAL.NODE.ADC.IN0=true
+PINOUT.PERIPHERAL.NODE.USART1.Mode=Synchronous Master
+PINOUT.PERIPHERAL.NODE.TIMER2.Channel1=Output compare on CH1
+PINOUT.PERIPHERAL.NODE.TIMER2.Channel2=Output compare on CH2
+PINOUT.PERIPHERAL.NODE.TIMER2.Channel0=Output compare on CH0
+PINOUT.PERIPHERAL.NODE.TIMER2.Clock source=Internal clock
+PINOUT.PERIPHERAL.NODE.TIMER2.Channel3=Output compare on CH3
+PINOUT.PERIPHERAL.NODE.SPI1.Mode=Quad Receive  Master
+PINOUT.PERIPHERAL.NODE.TIMER1.Clock source=Internal clock
+PINOUT.PERIPHERAL.NODE.TIMER1.Channel3=Output compare on CH3
+PINOUT.PERIPHERAL.NODE.I2C0.I2C=I2C
+PINOUT.PERIPHERAL.NODE.SYS.Debug=Serial Wire
+
+PIN.PC13.Signal=GPIO_Output
+PIN.PC13.Type=MANUAL
+PIN.PC13.Peri=GPIO
+PIN.PC15.Signal=GPIO_Output
+PIN.PC15.Type=MANUAL
+PIN.PC15.Peri=GPIO
+PIN.PA0.Signal=ADC_IN0
+PIN.PA0.Type=MANUAL_AUTO
+PIN.PA0.Peri=ADC
+PIN.PA2.Signal=USART1_TX
+PIN.PA2.Type=AUTOMATIC
+PIN.PA2.Peri=USART1
+PIN.PA3.Signal=USART1_RX
+PIN.PA3.Type=AUTOMATIC
+PIN.PA3.Peri=USART1
+PIN.PA4.Signal=USART1_CK
+PIN.PA4.Type=AUTOMATIC
+PIN.PA4.Peri=USART1
+PIN.PA6.Signal=TIMER2_CH0
+PIN.PA6.Type=MANUAL_AUTO
+PIN.PA6.Peri=TIMER2
+PIN.PA7.Signal=TIMER2_CH1
+PIN.PA7.Type=MANUAL_AUTO
+PIN.PA7.Peri=TIMER2
+PIN.PB0.Signal=TIMER2_CH2
+PIN.PB0.Type=MANUAL_AUTO
+PIN.PB0.Peri=TIMER2
+PIN.PB1.Signal=TIMER2_CH3
+PIN.PB1.Type=MANUAL_AUTO
+PIN.PB1.Peri=TIMER2
+PIN.PB11.Signal=TIMER1_CH3
+PIN.PB11.Type=MANUAL_AUTO
+PIN.PB11.Peri=TIMER1
+PIN.PB12.Signal=GPIO_Output
+PIN.PB12.Type=MANUAL
+PIN.PB12.Peri=GPIO
+PIN.PB13.Signal=SPI1_SCK
+PIN.PB13.Type=AUTOMATIC
+PIN.PB13.Peri=SPI1
+PIN.PB14.Signal=SPI1_MISO
+PIN.PB14.Type=AUTOMATIC
+PIN.PB14.Peri=SPI1
+PIN.PB15.Signal=SPI1_MOSI
+PIN.PB15.Type=AUTOMATIC
+PIN.PB15.Peri=SPI1
+PIN.PA10.Signal=GPIO_Output
+PIN.PA10.Type=MANUAL
+PIN.PA10.Peri=GPIO
+PIN.PA11.Signal=SPI1_IO2
+PIN.PA11.Type=AUTOMATIC
+PIN.PA11.Peri=SPI1
+PIN.PA12.Signal=SPI1_IO3
+PIN.PA12.Type=AUTOMATIC
+PIN.PA12.Peri=SPI1
+PIN.PA13.Signal=SWDIO
+PIN.PA13.Type=MANUAL_AUTO
+PIN.PA13.Peri=SYS
+PIN.PA14.Signal=SWCLK
+PIN.PA14.Type=MANUAL_AUTO
+PIN.PA14.Peri=SYS
+PIN.PB3.Signal=SPI0_SCK
+PIN.PB3.Type=MANUAL
+PIN.PB3.Peri=SPI0
+PIN.PB4.Signal=GPIO_Output
+PIN.PB4.Type=MANUAL
+PIN.PB4.Peri=GPIO
+PIN.PB5.Signal=GPIO_Input
+PIN.PB5.Type=MANUAL
+PIN.PB5.Peri=GPIO
+PIN.PB6.Signal=I2C0_SCL
+PIN.PB6.Type=MANUAL_AUTO
+PIN.PB6.Peri=I2C0
+PIN.PB7.Signal=I2C0_SDA
+PIN.PB7.Type=MANUAL_AUTO
+PIN.PB7.Peri=I2C0
+PIN.PB8.Signal=TIMER15_CH0
+PIN.PB8.Type=MANUAL
+PIN.PB8.Peri=TIMER15
+PIN.PB9.Signal=TIMER16_CH0
+PIN.PB9.Type=MANUAL
+PIN.PB9.Peri=TIMER16
+
+[<ClockContent>]
+
+[<PeriConfigContent>]
+
+[<DMAConfigContent>]
+
+[<GPIOConfigContent>]
+
+[<NVICConfigContent>]
+NVIC.Configuration##PriorityGroup=4 bits for preemption priority 0 bits for sub priority
+NVIC.Non maskable interrupt##Enabled=TRUE
+NVIC.Non maskable interrupt##PreemptionPriority=0
+NVIC.Non maskable interrupt##SubPriority=0
+NVIC.System service call via SWI instruction##Enabled=TRUE
+NVIC.System service call via SWI instruction##PreemptionPriority=0
+NVIC.System service call via SWI instruction##SubPriority=0
+NVIC.Pendable request for system service##Enabled=TRUE
+NVIC.Pendable request for system service##PreemptionPriority=0
+NVIC.Pendable request for system service##SubPriority=0
+NVIC.System tick timer##Enabled=TRUE
+NVIC.System tick timer##PreemptionPriority=0
+NVIC.System tick timer##SubPriority=0
+
+[<ProjectManagerSettingContent>]
+ProjectManagerSetting.OverwriteFirmwareLib=true
+ProjectManagerSetting.OverwriteLDFile=false
+ProjectManagerSetting.OverwriteStartupFile=false
+ProjectManagerSetting.OverwriteCFGFile=false

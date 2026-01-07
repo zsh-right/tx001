@@ -1,0 +1,2547 @@
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 6
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"gd32f3x0_hal_init.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.comm	adc_info,32,4
+  16              		.comm	i2c0_info,84,4
+  17              		.comm	spi1_info,80,4
+  18              		.comm	timer1_info,92,4
+  19              		.comm	timer2_info,92,4
+  20              		.comm	usrt1_info,76,4
+  21              		.section	.text.msd_system_init,"ax",%progbits
+  22              		.align	1
+  23              		.global	msd_system_init
+  24              		.arch armv7e-m
+  25              		.syntax unified
+  26              		.thumb
+  27              		.thumb_func
+  28              		.fpu softvfp
+  30              	msd_system_init:
+  31              	.LFB119:
+  32              		.file 1 "../src/gd32f3x0_hal_init.c"
+   1:../src/gd32f3x0_hal_init.c **** /*
+   2:../src/gd32f3x0_hal_init.c ****     \file  gd32f3x0_hal_init.c
+   3:../src/gd32f3x0_hal_init.c **** */
+   4:../src/gd32f3x0_hal_init.c **** /*
+   5:../src/gd32f3x0_hal_init.c ****     Copyright (c) 2026, GigaDevice Semiconductor Inc.
+   6:../src/gd32f3x0_hal_init.c **** 
+   7:../src/gd32f3x0_hal_init.c ****     All rights reserved.
+   8:../src/gd32f3x0_hal_init.c **** 
+   9:../src/gd32f3x0_hal_init.c ****     Redistribution and use in source and binary forms, with or without modification,
+  10:../src/gd32f3x0_hal_init.c **** are permitted provided that the following conditions are met:
+  11:../src/gd32f3x0_hal_init.c **** 
+  12:../src/gd32f3x0_hal_init.c ****     1. Redistributions of source code must retain the above copyright notice, this
+  13:../src/gd32f3x0_hal_init.c ****        list of conditions and the following disclaimer.
+  14:../src/gd32f3x0_hal_init.c ****     2. Redistributions in binary form must reproduce the above copyright notice,
+  15:../src/gd32f3x0_hal_init.c ****        this list of conditions and the following disclaimer in the documentation
+  16:../src/gd32f3x0_hal_init.c ****        and/or other materials provided with the distribution.
+  17:../src/gd32f3x0_hal_init.c ****     3. Neither the name of the copyright holder nor the names of its contributors
+  18:../src/gd32f3x0_hal_init.c ****        may be used to endorse or promote products derived from this software without
+  19:../src/gd32f3x0_hal_init.c ****        specific prior written permission.
+  20:../src/gd32f3x0_hal_init.c **** 
+  21:../src/gd32f3x0_hal_init.c ****     THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  22:../src/gd32f3x0_hal_init.c **** AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+  23:../src/gd32f3x0_hal_init.c **** WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+  24:../src/gd32f3x0_hal_init.c **** IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+  25:../src/gd32f3x0_hal_init.c **** INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+  26:../src/gd32f3x0_hal_init.c **** NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+  27:../src/gd32f3x0_hal_init.c **** PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+  28:../src/gd32f3x0_hal_init.c **** WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  29:../src/gd32f3x0_hal_init.c **** ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
+  30:../src/gd32f3x0_hal_init.c **** OF SUCH DAMAGE.
+  31:../src/gd32f3x0_hal_init.c **** */
+  32:../src/gd32f3x0_hal_init.c **** 
+  33:../src/gd32f3x0_hal_init.c **** #include "gd32f3x0_hal_init.h"
+  34:../src/gd32f3x0_hal_init.c **** 
+  35:../src/gd32f3x0_hal_init.c **** /* External Includes*/
+  36:../src/gd32f3x0_hal_init.c **** /* user code [External Includes] begin */
+  37:../src/gd32f3x0_hal_init.c **** 
+  38:../src/gd32f3x0_hal_init.c **** /* user code [External Includes] end */
+  39:../src/gd32f3x0_hal_init.c **** 
+  40:../src/gd32f3x0_hal_init.c **** /* Private Type Definitions */
+  41:../src/gd32f3x0_hal_init.c **** /* user code [Private Type Definitions] begin */
+  42:../src/gd32f3x0_hal_init.c **** 
+  43:../src/gd32f3x0_hal_init.c **** /* user code [Private Type Definitions] end */
+  44:../src/gd32f3x0_hal_init.c **** 
+  45:../src/gd32f3x0_hal_init.c **** /* Private Macros */
+  46:../src/gd32f3x0_hal_init.c **** /* user code [Private Macros] begin */
+  47:../src/gd32f3x0_hal_init.c **** 
+  48:../src/gd32f3x0_hal_init.c **** /* user code [Private Macros] end */
+  49:../src/gd32f3x0_hal_init.c **** 
+  50:../src/gd32f3x0_hal_init.c **** /* Private Constants */
+  51:../src/gd32f3x0_hal_init.c **** /* user code [Private Constants] begin */
+  52:../src/gd32f3x0_hal_init.c **** 
+  53:../src/gd32f3x0_hal_init.c **** /* user code [Private Constants] end */
+  54:../src/gd32f3x0_hal_init.c **** 
+  55:../src/gd32f3x0_hal_init.c **** /* Private Variables */
+  56:../src/gd32f3x0_hal_init.c **** hal_adc_dev_struct adc_info;
+  57:../src/gd32f3x0_hal_init.c **** hal_i2c_dev_struct i2c0_info;
+  58:../src/gd32f3x0_hal_init.c **** hal_spi_dev_struct spi1_info;
+  59:../src/gd32f3x0_hal_init.c **** hal_timer_dev_struct timer1_info;
+  60:../src/gd32f3x0_hal_init.c **** hal_timer_dev_struct timer2_info;
+  61:../src/gd32f3x0_hal_init.c **** hal_usrt_dev_struct usrt1_info;
+  62:../src/gd32f3x0_hal_init.c **** /* user code [Private Variables] begin */
+  63:../src/gd32f3x0_hal_init.c **** 
+  64:../src/gd32f3x0_hal_init.c **** /* user code [Private Variables] end */
+  65:../src/gd32f3x0_hal_init.c **** 
+  66:../src/gd32f3x0_hal_init.c **** /* Private Function Declaration */
+  67:../src/gd32f3x0_hal_init.c **** /* user code [Private Function Declaration] begin */
+  68:../src/gd32f3x0_hal_init.c **** 
+  69:../src/gd32f3x0_hal_init.c **** /* user code [Private Function Declaration] end */
+  70:../src/gd32f3x0_hal_init.c **** 
+  71:../src/gd32f3x0_hal_init.c **** /* Extern Variables */
+  72:../src/gd32f3x0_hal_init.c **** /* user code [Extern Variables] begin */
+  73:../src/gd32f3x0_hal_init.c **** 
+  74:../src/gd32f3x0_hal_init.c **** /* user code [Extern Variables] end */
+  75:../src/gd32f3x0_hal_init.c **** 
+  76:../src/gd32f3x0_hal_init.c **** /*!
+  77:../src/gd32f3x0_hal_init.c ****     \brief      SYSTEM initialization function
+  78:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+  79:../src/gd32f3x0_hal_init.c ****     \param[out] none
+  80:../src/gd32f3x0_hal_init.c ****     \retval     none
+  81:../src/gd32f3x0_hal_init.c **** */
+  82:../src/gd32f3x0_hal_init.c **** void msd_system_init(void)
+  83:../src/gd32f3x0_hal_init.c **** {
+  33              		.loc 1 83 1
+  34              		.cfi_startproc
+  35              		@ args = 0, pretend = 0, frame = 0
+  36              		@ frame_needed = 1, uses_anonymous_args = 0
+  37 0000 80B5     		push	{r7, lr}
+  38              		.cfi_def_cfa_offset 8
+  39              		.cfi_offset 7, -8
+  40              		.cfi_offset 14, -4
+  41 0002 00AF     		add	r7, sp, #0
+  42              		.cfi_def_cfa_register 7
+  84:../src/gd32f3x0_hal_init.c ****     /* user code [system_init local 0] begin */
+  85:../src/gd32f3x0_hal_init.c **** 
+  86:../src/gd32f3x0_hal_init.c ****     /* user code [system_init local 0] end */
+  87:../src/gd32f3x0_hal_init.c **** 
+  88:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_CFGCMP);
+  43              		.loc 1 88 5
+  44 0004 4FF4C060 		mov	r0, #1536
+  45 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+  89:../src/gd32f3x0_hal_init.c ****     hal_nvic_irq_priority_group_set(NVIC_PRIGROUP_PRE4_SUB0);
+  46              		.loc 1 89 5
+  47 000c 4FF44070 		mov	r0, #768
+  48 0010 FFF7FEFF 		bl	hal_nvic_irq_priority_group_set
+  90:../src/gd32f3x0_hal_init.c ****     hal_sys_debug_init(SYS_DEBUG_SERIAL_WIRE);
+  49              		.loc 1 90 5
+  50 0014 0120     		movs	r0, #1
+  51 0016 FFF7FEFF 		bl	hal_sys_debug_init
+  91:../src/gd32f3x0_hal_init.c ****     hal_sys_timesource_init(SYS_TIMEBASE_SOURCE_SYSTICK);
+  52              		.loc 1 91 5
+  53 001a 0020     		movs	r0, #0
+  54 001c FFF7FEFF 		bl	hal_sys_timesource_init
+  92:../src/gd32f3x0_hal_init.c ****     hal_nvic_set_priority(NonMaskableInt_IRQn, 0, 0);
+  55              		.loc 1 92 5
+  56 0020 0022     		movs	r2, #0
+  57 0022 0021     		movs	r1, #0
+  58 0024 6FF00D00 		mvn	r0, #13
+  59 0028 FFF7FEFF 		bl	hal_nvic_set_priority
+  93:../src/gd32f3x0_hal_init.c ****     hal_nvic_set_priority(SVCall_IRQn, 0, 0);
+  60              		.loc 1 93 5
+  61 002c 0022     		movs	r2, #0
+  62 002e 0021     		movs	r1, #0
+  63 0030 6FF00400 		mvn	r0, #4
+  64 0034 FFF7FEFF 		bl	hal_nvic_set_priority
+  94:../src/gd32f3x0_hal_init.c ****     hal_nvic_set_priority(PendSV_IRQn, 0, 0);
+  65              		.loc 1 94 5
+  66 0038 0022     		movs	r2, #0
+  67 003a 0021     		movs	r1, #0
+  68 003c 6FF00100 		mvn	r0, #1
+  69 0040 FFF7FEFF 		bl	hal_nvic_set_priority
+  95:../src/gd32f3x0_hal_init.c ****     hal_nvic_set_priority(SysTick_IRQn, 0, 0);
+  70              		.loc 1 95 5
+  71 0044 0022     		movs	r2, #0
+  72 0046 0021     		movs	r1, #0
+  73 0048 4FF0FF30 		mov	r0, #-1
+  74 004c FFF7FEFF 		bl	hal_nvic_set_priority
+  96:../src/gd32f3x0_hal_init.c **** 
+  97:../src/gd32f3x0_hal_init.c ****     /* user code [system_init local 1] begin */
+  98:../src/gd32f3x0_hal_init.c **** 
+  99:../src/gd32f3x0_hal_init.c ****     /* user code [system_init local 1] end */
+ 100:../src/gd32f3x0_hal_init.c **** }
+  75              		.loc 1 100 1
+  76 0050 00BF     		nop
+  77 0052 80BD     		pop	{r7, pc}
+  78              		.cfi_endproc
+  79              	.LFE119:
+  81              		.section	.text.msd_clock_init,"ax",%progbits
+  82              		.align	1
+  83              		.global	msd_clock_init
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.fpu softvfp
+  89              	msd_clock_init:
+  90              	.LFB120:
+ 101:../src/gd32f3x0_hal_init.c **** 
+ 102:../src/gd32f3x0_hal_init.c **** /*!
+ 103:../src/gd32f3x0_hal_init.c ****     \brief      CLOCK initialization function
+ 104:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 105:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 106:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 107:../src/gd32f3x0_hal_init.c **** */
+ 108:../src/gd32f3x0_hal_init.c **** void msd_clock_init(void)
+ 109:../src/gd32f3x0_hal_init.c **** {
+  91              		.loc 1 109 1
+  92              		.cfi_startproc
+  93              		@ args = 0, pretend = 0, frame = 64
+  94              		@ frame_needed = 1, uses_anonymous_args = 0
+  95 0000 80B5     		push	{r7, lr}
+  96              		.cfi_def_cfa_offset 8
+  97              		.cfi_offset 7, -8
+  98              		.cfi_offset 14, -4
+  99 0002 90B0     		sub	sp, sp, #64
+ 100              		.cfi_def_cfa_offset 72
+ 101 0004 00AF     		add	r7, sp, #0
+ 102              		.cfi_def_cfa_register 7
+ 110:../src/gd32f3x0_hal_init.c ****     /* user code [clock_init local 0] begin */
+ 111:../src/gd32f3x0_hal_init.c **** 
+ 112:../src/gd32f3x0_hal_init.c ****     /* user code [clock_init local 0] end */
+ 113:../src/gd32f3x0_hal_init.c **** 
+ 114:../src/gd32f3x0_hal_init.c ****     hal_rcu_clk_struct rcu_clk_parameter;
+ 115:../src/gd32f3x0_hal_init.c ****     hal_rcu_osci_struct rcu_osci_parameter;
+ 116:../src/gd32f3x0_hal_init.c ****     hal_rcu_periphclk_struct rcu_periphclk_parameter;
+ 117:../src/gd32f3x0_hal_init.c **** 
+ 118:../src/gd32f3x0_hal_init.c ****     hal_rcu_struct_init(HAL_RCU_CLK_STRUCT, &rcu_clk_parameter);
+ 103              		.loc 1 118 5
+ 104 0006 07F13403 		add	r3, r7, #52
+ 105 000a 1946     		mov	r1, r3
+ 106 000c 0020     		movs	r0, #0
+ 107 000e FFF7FEFF 		bl	hal_rcu_struct_init
+ 119:../src/gd32f3x0_hal_init.c ****     hal_rcu_struct_init(HAL_RCU_OSCI_STRUCT, &rcu_osci_parameter);
+ 108              		.loc 1 119 5
+ 109 0012 07F11003 		add	r3, r7, #16
+ 110 0016 1946     		mov	r1, r3
+ 111 0018 0120     		movs	r0, #1
+ 112 001a FFF7FEFF 		bl	hal_rcu_struct_init
+ 120:../src/gd32f3x0_hal_init.c ****     hal_rcu_struct_init(HAL_RCU_PERIPHCLK_STRUCT, &rcu_periphclk_parameter);
+ 113              		.loc 1 120 5
+ 114 001e 3B46     		mov	r3, r7
+ 115 0020 1946     		mov	r1, r3
+ 116 0022 0220     		movs	r0, #2
+ 117 0024 FFF7FEFF 		bl	hal_rcu_struct_init
+ 121:../src/gd32f3x0_hal_init.c ****     rcu_osci_parameter.irc8m.need_configure = ENABLE;
+ 118              		.loc 1 121 45
+ 119 0028 0123     		movs	r3, #1
+ 120 002a 3B75     		strb	r3, [r7, #20]
+ 122:../src/gd32f3x0_hal_init.c ****     rcu_osci_parameter.irc8m.state = RCU_OSC_ON;
+ 121              		.loc 1 122 36
+ 122 002c 0223     		movs	r3, #2
+ 123 002e BB75     		strb	r3, [r7, #22]
+ 123:../src/gd32f3x0_hal_init.c ****     rcu_osci_parameter.irc8m.adjust_value = 0;
+ 124              		.loc 1 123 43
+ 125 0030 0023     		movs	r3, #0
+ 126 0032 7B75     		strb	r3, [r7, #21]
+ 124:../src/gd32f3x0_hal_init.c ****     /*If IRC48M is selected as USB clock source, please configure CTC calibration operation*/
+ 125:../src/gd32f3x0_hal_init.c ****     rcu_osci_parameter.irc48m.need_configure = ENABLE;
+ 127              		.loc 1 125 46
+ 128 0034 0123     		movs	r3, #1
+ 129 0036 BB76     		strb	r3, [r7, #26]
+ 126:../src/gd32f3x0_hal_init.c ****     rcu_osci_parameter.irc48m.state = RCU_OSC_ON;
+ 130              		.loc 1 126 37
+ 131 0038 0223     		movs	r3, #2
+ 132 003a FB76     		strb	r3, [r7, #27]
+ 127:../src/gd32f3x0_hal_init.c ****     if (HAL_ERR_NONE != hal_rcu_osci_config(&rcu_osci_parameter))
+ 133              		.loc 1 127 25
+ 134 003c 07F11003 		add	r3, r7, #16
+ 135 0040 1846     		mov	r0, r3
+ 136 0042 FFF7FEFF 		bl	hal_rcu_osci_config
+ 137 0046 0346     		mov	r3, r0
+ 138              		.loc 1 127 8
+ 139 0048 002B     		cmp	r3, #0
+ 140 004a 00D0     		beq	.L3
+ 141              	.L4:
+ 128:../src/gd32f3x0_hal_init.c ****     {
+ 129:../src/gd32f3x0_hal_init.c ****         while (1);
+ 142              		.loc 1 129 15 discriminator 1
+ 143 004c FEE7     		b	.L4
+ 144              	.L3:
+ 130:../src/gd32f3x0_hal_init.c ****     }
+ 131:../src/gd32f3x0_hal_init.c ****     rcu_clk_parameter.clock_type = RCU_CLKTYPE_SYSCLK | RCU_CLKTYPE_AHBCLK | RCU_CLKTYPE_APB1CLK | 
+ 145              		.loc 1 131 34
+ 146 004e 1F23     		movs	r3, #31
+ 147 0050 7B63     		str	r3, [r7, #52]
+ 132:../src/gd32f3x0_hal_init.c ****     rcu_clk_parameter.sysclk_source = RCU_SYSCLK_SRC_IRC8M;
+ 148              		.loc 1 132 37
+ 149 0052 0023     		movs	r3, #0
+ 150 0054 87F83830 		strb	r3, [r7, #56]
+ 133:../src/gd32f3x0_hal_init.c ****     rcu_clk_parameter.ahbclk_divider = RCU_SYSCLK_AHBDIV1;
+ 151              		.loc 1 133 38
+ 152 0058 0023     		movs	r3, #0
+ 153 005a 87F83930 		strb	r3, [r7, #57]
+ 134:../src/gd32f3x0_hal_init.c ****     rcu_clk_parameter.apb1clk_divider = RCU_AHBCLK_APB1DIV1;
+ 154              		.loc 1 134 39
+ 155 005e 0023     		movs	r3, #0
+ 156 0060 7B87     		strh	r3, [r7, #58]	@ movhi
+ 135:../src/gd32f3x0_hal_init.c ****     rcu_clk_parameter.apb2clk_divider = RCU_AHBCLK_APB2DIV1;
+ 157              		.loc 1 135 39
+ 158 0062 0023     		movs	r3, #0
+ 159 0064 BB87     		strh	r3, [r7, #60]	@ movhi
+ 136:../src/gd32f3x0_hal_init.c ****     if (HAL_ERR_NONE != hal_rcu_clock_config(&rcu_clk_parameter))
+ 160              		.loc 1 136 25
+ 161 0066 07F13403 		add	r3, r7, #52
+ 162 006a 1846     		mov	r0, r3
+ 163 006c FFF7FEFF 		bl	hal_rcu_clock_config
+ 164 0070 0346     		mov	r3, r0
+ 165              		.loc 1 136 8
+ 166 0072 002B     		cmp	r3, #0
+ 167 0074 00D0     		beq	.L5
+ 168              	.L6:
+ 137:../src/gd32f3x0_hal_init.c ****     {
+ 138:../src/gd32f3x0_hal_init.c ****         while (1);
+ 169              		.loc 1 138 15 discriminator 2
+ 170 0076 FEE7     		b	.L6
+ 171              	.L5:
+ 139:../src/gd32f3x0_hal_init.c ****     }
+ 140:../src/gd32f3x0_hal_init.c ****     rcu_periphclk_parameter.periph_clock_type = RCU_PERIPH_CLKTYPE_ADC;
+ 172              		.loc 1 140 47
+ 173 0078 0423     		movs	r3, #4
+ 174 007a 3B60     		str	r3, [r7]
+ 141:../src/gd32f3x0_hal_init.c ****     rcu_periphclk_parameter.adc_clock_source = RCU_ADCCK_APB2_DIV2;
+ 175              		.loc 1 141 46
+ 176 007c 0223     		movs	r3, #2
+ 177 007e FB71     		strb	r3, [r7, #7]
+ 142:../src/gd32f3x0_hal_init.c ****     if (HAL_ERR_NONE != hal_rcu_periph_clock_config(&rcu_periphclk_parameter))
+ 178              		.loc 1 142 25
+ 179 0080 3B46     		mov	r3, r7
+ 180 0082 1846     		mov	r0, r3
+ 181 0084 FFF7FEFF 		bl	hal_rcu_periph_clock_config
+ 182 0088 0346     		mov	r3, r0
+ 183              		.loc 1 142 8
+ 184 008a 002B     		cmp	r3, #0
+ 185 008c 00D0     		beq	.L9
+ 186              	.L8:
+ 143:../src/gd32f3x0_hal_init.c ****     {
+ 144:../src/gd32f3x0_hal_init.c ****         while (1);
+ 187              		.loc 1 144 15 discriminator 3
+ 188 008e FEE7     		b	.L8
+ 189              	.L9:
+ 145:../src/gd32f3x0_hal_init.c ****     }
+ 146:../src/gd32f3x0_hal_init.c **** 
+ 147:../src/gd32f3x0_hal_init.c ****     /* user code [clock_init local 1] begin */
+ 148:../src/gd32f3x0_hal_init.c **** 
+ 149:../src/gd32f3x0_hal_init.c ****     /* user code [clock_init local 1] end */
+ 150:../src/gd32f3x0_hal_init.c **** }
+ 190              		.loc 1 150 1
+ 191 0090 00BF     		nop
+ 192 0092 4037     		adds	r7, r7, #64
+ 193              		.cfi_def_cfa_offset 8
+ 194 0094 BD46     		mov	sp, r7
+ 195              		.cfi_def_cfa_register 13
+ 196              		@ sp needed
+ 197 0096 80BD     		pop	{r7, pc}
+ 198              		.cfi_endproc
+ 199              	.LFE120:
+ 201              		.section	.text.msd_gpio_init,"ax",%progbits
+ 202              		.align	1
+ 203              		.global	msd_gpio_init
+ 204              		.syntax unified
+ 205              		.thumb
+ 206              		.thumb_func
+ 207              		.fpu softvfp
+ 209              	msd_gpio_init:
+ 210              	.LFB121:
+ 151:../src/gd32f3x0_hal_init.c **** 
+ 152:../src/gd32f3x0_hal_init.c **** /*!
+ 153:../src/gd32f3x0_hal_init.c ****     \brief      GPIO initialization function
+ 154:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 155:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 156:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 157:../src/gd32f3x0_hal_init.c **** */
+ 158:../src/gd32f3x0_hal_init.c **** void msd_gpio_init(void)
+ 159:../src/gd32f3x0_hal_init.c **** {
+ 211              		.loc 1 159 1
+ 212              		.cfi_startproc
+ 213              		@ args = 0, pretend = 0, frame = 16
+ 214              		@ frame_needed = 1, uses_anonymous_args = 0
+ 215 0000 80B5     		push	{r7, lr}
+ 216              		.cfi_def_cfa_offset 8
+ 217              		.cfi_offset 7, -8
+ 218              		.cfi_offset 14, -4
+ 219 0002 84B0     		sub	sp, sp, #16
+ 220              		.cfi_def_cfa_offset 24
+ 221 0004 00AF     		add	r7, sp, #0
+ 222              		.cfi_def_cfa_register 7
+ 160:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_init local 0] begin */
+ 161:../src/gd32f3x0_hal_init.c **** 
+ 162:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_init local 0] end */
+ 163:../src/gd32f3x0_hal_init.c **** 
+ 164:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 165:../src/gd32f3x0_hal_init.c **** 
+ 166:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_GPIOC);
+ 223              		.loc 1 166 5
+ 224 0006 40F21350 		movw	r0, #1299
+ 225 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 167:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_GPIOB);
+ 226              		.loc 1 167 5
+ 227 000e 40F21250 		movw	r0, #1298
+ 228 0012 FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 168:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_GPIOA);
+ 229              		.loc 1 168 5
+ 230 0016 40F21150 		movw	r0, #1297
+ 231 001a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 169:../src/gd32f3x0_hal_init.c **** 
+ 170:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 232              		.loc 1 170 5
+ 233 001e 3B46     		mov	r3, r7
+ 234 0020 1846     		mov	r0, r3
+ 235 0022 FFF7FEFF 		bl	hal_gpio_struct_init
+ 171:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 236              		.loc 1 171 30
+ 237 0026 0223     		movs	r3, #2
+ 238 0028 3B60     		str	r3, [r7]
+ 172:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 239              		.loc 1 172 30
+ 240 002a 0023     		movs	r3, #0
+ 241 002c 7B60     		str	r3, [r7, #4]
+ 173:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 242              		.loc 1 173 32
+ 243 002e 0323     		movs	r3, #3
+ 244 0030 BB60     		str	r3, [r7, #8]
+ 174:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 245              		.loc 1 174 28
+ 246 0032 0023     		movs	r3, #0
+ 247 0034 FB60     		str	r3, [r7, #12]
+ 175:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_3, &gpio_init_parameter);
+ 248              		.loc 1 175 5
+ 249 0036 3B46     		mov	r3, r7
+ 250 0038 1A46     		mov	r2, r3
+ 251 003a 0821     		movs	r1, #8
+ 252 003c 4B48     		ldr	r0, .L11
+ 253 003e FFF7FEFF 		bl	hal_gpio_init
+ 176:../src/gd32f3x0_hal_init.c **** 
+ 177:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_INPUT;
+ 254              		.loc 1 177 30
+ 255 0042 0023     		movs	r3, #0
+ 256 0044 3B60     		str	r3, [r7]
+ 178:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 257              		.loc 1 178 30
+ 258 0046 0023     		movs	r3, #0
+ 259 0048 7B60     		str	r3, [r7, #4]
+ 179:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 260              		.loc 1 179 32
+ 261 004a 0323     		movs	r3, #3
+ 262 004c BB60     		str	r3, [r7, #8]
+ 180:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 263              		.loc 1 180 28
+ 264 004e 0023     		movs	r3, #0
+ 265 0050 FB60     		str	r3, [r7, #12]
+ 181:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_5, &gpio_init_parameter);
+ 266              		.loc 1 181 5
+ 267 0052 3B46     		mov	r3, r7
+ 268 0054 1A46     		mov	r2, r3
+ 269 0056 2021     		movs	r1, #32
+ 270 0058 4448     		ldr	r0, .L11
+ 271 005a FFF7FEFF 		bl	hal_gpio_init
+ 182:../src/gd32f3x0_hal_init.c **** 
+ 183:../src/gd32f3x0_hal_init.c ****     hal_gpio_bit_reset(GPIOB, GPIO_PIN_4);
+ 272              		.loc 1 183 5
+ 273 005e 1021     		movs	r1, #16
+ 274 0060 4248     		ldr	r0, .L11
+ 275 0062 FFF7FEFF 		bl	hal_gpio_bit_reset
+ 184:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
+ 276              		.loc 1 184 30
+ 277 0066 0123     		movs	r3, #1
+ 278 0068 3B60     		str	r3, [r7]
+ 185:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 279              		.loc 1 185 30
+ 280 006a 0023     		movs	r3, #0
+ 281 006c 7B60     		str	r3, [r7, #4]
+ 186:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 282              		.loc 1 186 32
+ 283 006e 0323     		movs	r3, #3
+ 284 0070 BB60     		str	r3, [r7, #8]
+ 187:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 285              		.loc 1 187 28
+ 286 0072 0023     		movs	r3, #0
+ 287 0074 FB60     		str	r3, [r7, #12]
+ 188:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_4, &gpio_init_parameter);
+ 288              		.loc 1 188 5
+ 289 0076 3B46     		mov	r3, r7
+ 290 0078 1A46     		mov	r2, r3
+ 291 007a 1021     		movs	r1, #16
+ 292 007c 3B48     		ldr	r0, .L11
+ 293 007e FFF7FEFF 		bl	hal_gpio_init
+ 189:../src/gd32f3x0_hal_init.c **** 
+ 190:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 294              		.loc 1 190 30
+ 295 0082 0223     		movs	r3, #2
+ 296 0084 3B60     		str	r3, [r7]
+ 191:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 297              		.loc 1 191 30
+ 298 0086 0023     		movs	r3, #0
+ 299 0088 7B60     		str	r3, [r7, #4]
+ 192:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 300              		.loc 1 192 32
+ 301 008a 0323     		movs	r3, #3
+ 302 008c BB60     		str	r3, [r7, #8]
+ 193:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_2;
+ 303              		.loc 1 193 28
+ 304 008e 0223     		movs	r3, #2
+ 305 0090 FB60     		str	r3, [r7, #12]
+ 194:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_9, &gpio_init_parameter);
+ 306              		.loc 1 194 5
+ 307 0092 3B46     		mov	r3, r7
+ 308 0094 1A46     		mov	r2, r3
+ 309 0096 4FF40071 		mov	r1, #512
+ 310 009a 3448     		ldr	r0, .L11
+ 311 009c FFF7FEFF 		bl	hal_gpio_init
+ 195:../src/gd32f3x0_hal_init.c **** 
+ 196:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 312              		.loc 1 196 30
+ 313 00a0 0223     		movs	r3, #2
+ 314 00a2 3B60     		str	r3, [r7]
+ 197:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 315              		.loc 1 197 30
+ 316 00a4 0023     		movs	r3, #0
+ 317 00a6 7B60     		str	r3, [r7, #4]
+ 198:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 318              		.loc 1 198 32
+ 319 00a8 0323     		movs	r3, #3
+ 320 00aa BB60     		str	r3, [r7, #8]
+ 199:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_2;
+ 321              		.loc 1 199 28
+ 322 00ac 0223     		movs	r3, #2
+ 323 00ae FB60     		str	r3, [r7, #12]
+ 200:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_8, &gpio_init_parameter);
+ 324              		.loc 1 200 5
+ 325 00b0 3B46     		mov	r3, r7
+ 326 00b2 1A46     		mov	r2, r3
+ 327 00b4 4FF48071 		mov	r1, #256
+ 328 00b8 2C48     		ldr	r0, .L11
+ 329 00ba FFF7FEFF 		bl	hal_gpio_init
+ 201:../src/gd32f3x0_hal_init.c **** 
+ 202:../src/gd32f3x0_hal_init.c ****     hal_gpio_bit_reset(GPIOC, GPIO_PIN_13);
+ 330              		.loc 1 202 5
+ 331 00be 4FF40051 		mov	r1, #8192
+ 332 00c2 2B48     		ldr	r0, .L11+4
+ 333 00c4 FFF7FEFF 		bl	hal_gpio_bit_reset
+ 203:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
+ 334              		.loc 1 203 30
+ 335 00c8 0123     		movs	r3, #1
+ 336 00ca 3B60     		str	r3, [r7]
+ 204:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 337              		.loc 1 204 30
+ 338 00cc 0023     		movs	r3, #0
+ 339 00ce 7B60     		str	r3, [r7, #4]
+ 205:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 340              		.loc 1 205 32
+ 341 00d0 0323     		movs	r3, #3
+ 342 00d2 BB60     		str	r3, [r7, #8]
+ 206:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 343              		.loc 1 206 28
+ 344 00d4 0023     		movs	r3, #0
+ 345 00d6 FB60     		str	r3, [r7, #12]
+ 207:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOC, GPIO_PIN_13, &gpio_init_parameter);
+ 346              		.loc 1 207 5
+ 347 00d8 3B46     		mov	r3, r7
+ 348 00da 1A46     		mov	r2, r3
+ 349 00dc 4FF40051 		mov	r1, #8192
+ 350 00e0 2348     		ldr	r0, .L11+4
+ 351 00e2 FFF7FEFF 		bl	hal_gpio_init
+ 208:../src/gd32f3x0_hal_init.c **** 
+ 209:../src/gd32f3x0_hal_init.c ****     hal_gpio_bit_reset(GPIOC, GPIO_PIN_15);
+ 352              		.loc 1 209 5
+ 353 00e6 4FF40041 		mov	r1, #32768
+ 354 00ea 2148     		ldr	r0, .L11+4
+ 355 00ec FFF7FEFF 		bl	hal_gpio_bit_reset
+ 210:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
+ 356              		.loc 1 210 30
+ 357 00f0 0123     		movs	r3, #1
+ 358 00f2 3B60     		str	r3, [r7]
+ 211:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 359              		.loc 1 211 30
+ 360 00f4 0023     		movs	r3, #0
+ 361 00f6 7B60     		str	r3, [r7, #4]
+ 212:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 362              		.loc 1 212 32
+ 363 00f8 0323     		movs	r3, #3
+ 364 00fa BB60     		str	r3, [r7, #8]
+ 213:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 365              		.loc 1 213 28
+ 366 00fc 0023     		movs	r3, #0
+ 367 00fe FB60     		str	r3, [r7, #12]
+ 214:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOC, GPIO_PIN_15, &gpio_init_parameter);
+ 368              		.loc 1 214 5
+ 369 0100 3B46     		mov	r3, r7
+ 370 0102 1A46     		mov	r2, r3
+ 371 0104 4FF40041 		mov	r1, #32768
+ 372 0108 1948     		ldr	r0, .L11+4
+ 373 010a FFF7FEFF 		bl	hal_gpio_init
+ 215:../src/gd32f3x0_hal_init.c **** 
+ 216:../src/gd32f3x0_hal_init.c ****     hal_gpio_bit_reset(GPIOA, GPIO_PIN_10);
+ 374              		.loc 1 216 5
+ 375 010e 4FF48061 		mov	r1, #1024
+ 376 0112 4FF09040 		mov	r0, #1207959552
+ 377 0116 FFF7FEFF 		bl	hal_gpio_bit_reset
+ 217:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
+ 378              		.loc 1 217 30
+ 379 011a 0123     		movs	r3, #1
+ 380 011c 3B60     		str	r3, [r7]
+ 218:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 381              		.loc 1 218 30
+ 382 011e 0023     		movs	r3, #0
+ 383 0120 7B60     		str	r3, [r7, #4]
+ 219:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 384              		.loc 1 219 32
+ 385 0122 0323     		movs	r3, #3
+ 386 0124 BB60     		str	r3, [r7, #8]
+ 220:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 387              		.loc 1 220 28
+ 388 0126 0023     		movs	r3, #0
+ 389 0128 FB60     		str	r3, [r7, #12]
+ 221:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_10, &gpio_init_parameter);
+ 390              		.loc 1 221 5
+ 391 012a 3B46     		mov	r3, r7
+ 392 012c 1A46     		mov	r2, r3
+ 393 012e 4FF48061 		mov	r1, #1024
+ 394 0132 4FF09040 		mov	r0, #1207959552
+ 395 0136 FFF7FEFF 		bl	hal_gpio_init
+ 222:../src/gd32f3x0_hal_init.c **** 
+ 223:../src/gd32f3x0_hal_init.c ****     hal_gpio_bit_reset(GPIOB, GPIO_PIN_12);
+ 396              		.loc 1 223 5
+ 397 013a 4FF48051 		mov	r1, #4096
+ 398 013e 0B48     		ldr	r0, .L11
+ 399 0140 FFF7FEFF 		bl	hal_gpio_bit_reset
+ 224:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
+ 400              		.loc 1 224 30
+ 401 0144 0123     		movs	r3, #1
+ 402 0146 3B60     		str	r3, [r7]
+ 225:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 403              		.loc 1 225 30
+ 404 0148 0023     		movs	r3, #0
+ 405 014a 7B60     		str	r3, [r7, #4]
+ 226:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 406              		.loc 1 226 32
+ 407 014c 0323     		movs	r3, #3
+ 408 014e BB60     		str	r3, [r7, #8]
+ 227:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 409              		.loc 1 227 28
+ 410 0150 0023     		movs	r3, #0
+ 411 0152 FB60     		str	r3, [r7, #12]
+ 228:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_12, &gpio_init_parameter);
+ 412              		.loc 1 228 5
+ 413 0154 3B46     		mov	r3, r7
+ 414 0156 1A46     		mov	r2, r3
+ 415 0158 4FF48051 		mov	r1, #4096
+ 416 015c 0348     		ldr	r0, .L11
+ 417 015e FFF7FEFF 		bl	hal_gpio_init
+ 229:../src/gd32f3x0_hal_init.c **** 
+ 230:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_init local 1] begin */
+ 231:../src/gd32f3x0_hal_init.c **** 
+ 232:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_init local 1] end */
+ 233:../src/gd32f3x0_hal_init.c **** }
+ 418              		.loc 1 233 1
+ 419 0162 00BF     		nop
+ 420 0164 1037     		adds	r7, r7, #16
+ 421              		.cfi_def_cfa_offset 8
+ 422 0166 BD46     		mov	sp, r7
+ 423              		.cfi_def_cfa_register 13
+ 424              		@ sp needed
+ 425 0168 80BD     		pop	{r7, pc}
+ 426              	.L12:
+ 427 016a 00BF     		.align	2
+ 428              	.L11:
+ 429 016c 00040048 		.word	1207960576
+ 430 0170 00080048 		.word	1207961600
+ 431              		.cfi_endproc
+ 432              	.LFE121:
+ 434              		.section	.text.msd_gpio_deinit,"ax",%progbits
+ 435              		.align	1
+ 436              		.global	msd_gpio_deinit
+ 437              		.syntax unified
+ 438              		.thumb
+ 439              		.thumb_func
+ 440              		.fpu softvfp
+ 442              	msd_gpio_deinit:
+ 443              	.LFB122:
+ 234:../src/gd32f3x0_hal_init.c **** 
+ 235:../src/gd32f3x0_hal_init.c **** /*!
+ 236:../src/gd32f3x0_hal_init.c ****     \brief      GPIO deinitialization function
+ 237:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 238:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 239:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 240:../src/gd32f3x0_hal_init.c **** */
+ 241:../src/gd32f3x0_hal_init.c **** void msd_gpio_deinit(void)
+ 242:../src/gd32f3x0_hal_init.c **** {
+ 444              		.loc 1 242 1
+ 445              		.cfi_startproc
+ 446              		@ args = 0, pretend = 0, frame = 0
+ 447              		@ frame_needed = 1, uses_anonymous_args = 0
+ 448 0000 80B5     		push	{r7, lr}
+ 449              		.cfi_def_cfa_offset 8
+ 450              		.cfi_offset 7, -8
+ 451              		.cfi_offset 14, -4
+ 452 0002 00AF     		add	r7, sp, #0
+ 453              		.cfi_def_cfa_register 7
+ 243:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_deinit local 0] begin */
+ 244:../src/gd32f3x0_hal_init.c **** 
+ 245:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_deinit local 0] end */
+ 246:../src/gd32f3x0_hal_init.c **** 
+ 247:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_GPIOC);
+ 454              		.loc 1 247 5
+ 455 0004 40F21350 		movw	r0, #1299
+ 456 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 248:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_GPIOB);
+ 457              		.loc 1 248 5
+ 458 000c 40F21250 		movw	r0, #1298
+ 459 0010 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 249:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_GPIOA);
+ 460              		.loc 1 249 5
+ 461 0014 40F21150 		movw	r0, #1297
+ 462 0018 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 250:../src/gd32f3x0_hal_init.c **** 
+ 251:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_3);
+ 463              		.loc 1 251 5
+ 464 001c 0821     		movs	r1, #8
+ 465 001e 1648     		ldr	r0, .L14
+ 466 0020 FFF7FEFF 		bl	hal_gpio_deinit
+ 252:../src/gd32f3x0_hal_init.c **** 
+ 253:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_5);
+ 467              		.loc 1 253 5
+ 468 0024 2021     		movs	r1, #32
+ 469 0026 1448     		ldr	r0, .L14
+ 470 0028 FFF7FEFF 		bl	hal_gpio_deinit
+ 254:../src/gd32f3x0_hal_init.c **** 
+ 255:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_4);
+ 471              		.loc 1 255 5
+ 472 002c 1021     		movs	r1, #16
+ 473 002e 1248     		ldr	r0, .L14
+ 474 0030 FFF7FEFF 		bl	hal_gpio_deinit
+ 256:../src/gd32f3x0_hal_init.c **** 
+ 257:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_9);
+ 475              		.loc 1 257 5
+ 476 0034 4FF40071 		mov	r1, #512
+ 477 0038 0F48     		ldr	r0, .L14
+ 478 003a FFF7FEFF 		bl	hal_gpio_deinit
+ 258:../src/gd32f3x0_hal_init.c **** 
+ 259:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_8);
+ 479              		.loc 1 259 5
+ 480 003e 4FF48071 		mov	r1, #256
+ 481 0042 0D48     		ldr	r0, .L14
+ 482 0044 FFF7FEFF 		bl	hal_gpio_deinit
+ 260:../src/gd32f3x0_hal_init.c **** 
+ 261:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOC, GPIO_PIN_13);
+ 483              		.loc 1 261 5
+ 484 0048 4FF40051 		mov	r1, #8192
+ 485 004c 0B48     		ldr	r0, .L14+4
+ 486 004e FFF7FEFF 		bl	hal_gpio_deinit
+ 262:../src/gd32f3x0_hal_init.c **** 
+ 263:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOC, GPIO_PIN_15);
+ 487              		.loc 1 263 5
+ 488 0052 4FF40041 		mov	r1, #32768
+ 489 0056 0948     		ldr	r0, .L14+4
+ 490 0058 FFF7FEFF 		bl	hal_gpio_deinit
+ 264:../src/gd32f3x0_hal_init.c **** 
+ 265:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_10);
+ 491              		.loc 1 265 5
+ 492 005c 4FF48061 		mov	r1, #1024
+ 493 0060 4FF09040 		mov	r0, #1207959552
+ 494 0064 FFF7FEFF 		bl	hal_gpio_deinit
+ 266:../src/gd32f3x0_hal_init.c **** 
+ 267:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_12);
+ 495              		.loc 1 267 5
+ 496 0068 4FF48051 		mov	r1, #4096
+ 497 006c 0248     		ldr	r0, .L14
+ 498 006e FFF7FEFF 		bl	hal_gpio_deinit
+ 268:../src/gd32f3x0_hal_init.c **** 
+ 269:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_deinit local 1] begin */
+ 270:../src/gd32f3x0_hal_init.c **** 
+ 271:../src/gd32f3x0_hal_init.c ****     /* user code [gpio_deinit local 1] end */
+ 272:../src/gd32f3x0_hal_init.c **** }
+ 499              		.loc 1 272 1
+ 500 0072 00BF     		nop
+ 501 0074 80BD     		pop	{r7, pc}
+ 502              	.L15:
+ 503 0076 00BF     		.align	2
+ 504              	.L14:
+ 505 0078 00040048 		.word	1207960576
+ 506 007c 00080048 		.word	1207961600
+ 507              		.cfi_endproc
+ 508              	.LFE122:
+ 510              		.section	.text.msd_adc_init,"ax",%progbits
+ 511              		.align	1
+ 512              		.global	msd_adc_init
+ 513              		.syntax unified
+ 514              		.thumb
+ 515              		.thumb_func
+ 516              		.fpu softvfp
+ 518              	msd_adc_init:
+ 519              	.LFB123:
+ 273:../src/gd32f3x0_hal_init.c **** 
+ 274:../src/gd32f3x0_hal_init.c **** /*!
+ 275:../src/gd32f3x0_hal_init.c ****     \brief      ADC initialization function
+ 276:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 277:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 278:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 279:../src/gd32f3x0_hal_init.c **** */
+ 280:../src/gd32f3x0_hal_init.c **** void msd_adc_init(void)
+ 281:../src/gd32f3x0_hal_init.c **** {
+ 520              		.loc 1 281 1
+ 521              		.cfi_startproc
+ 522              		@ args = 0, pretend = 0, frame = 40
+ 523              		@ frame_needed = 1, uses_anonymous_args = 0
+ 524 0000 80B5     		push	{r7, lr}
+ 525              		.cfi_def_cfa_offset 8
+ 526              		.cfi_offset 7, -8
+ 527              		.cfi_offset 14, -4
+ 528 0002 8AB0     		sub	sp, sp, #40
+ 529              		.cfi_def_cfa_offset 48
+ 530 0004 00AF     		add	r7, sp, #0
+ 531              		.cfi_def_cfa_register 7
+ 282:../src/gd32f3x0_hal_init.c ****     /* user code [adc_init local 0] begin */
+ 283:../src/gd32f3x0_hal_init.c **** 
+ 284:../src/gd32f3x0_hal_init.c ****     /* user code [adc_init local 0] end */
+ 285:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 286:../src/gd32f3x0_hal_init.c **** 
+ 287:../src/gd32f3x0_hal_init.c ****     hal_adc_init_struct adc_init_parameter;
+ 288:../src/gd32f3x0_hal_init.c **** 
+ 289:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_ADC);
+ 532              		.loc 1 289 5
+ 533 0006 40F20960 		movw	r0, #1545
+ 534 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 290:../src/gd32f3x0_hal_init.c **** 
+ 291:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 535              		.loc 1 291 5
+ 536 000e 07F11803 		add	r3, r7, #24
+ 537 0012 1846     		mov	r0, r3
+ 538 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 292:../src/gd32f3x0_hal_init.c **** 
+ 293:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_ANALOG;
+ 539              		.loc 1 293 30
+ 540 0018 0323     		movs	r3, #3
+ 541 001a BB61     		str	r3, [r7, #24]
+ 294:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 542              		.loc 1 294 30
+ 543 001c 0023     		movs	r3, #0
+ 544 001e FB61     		str	r3, [r7, #28]
+ 295:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 545              		.loc 1 295 32
+ 546 0020 0323     		movs	r3, #3
+ 547 0022 3B62     		str	r3, [r7, #32]
+ 296:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 548              		.loc 1 296 28
+ 549 0024 0023     		movs	r3, #0
+ 550 0026 7B62     		str	r3, [r7, #36]
+ 297:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_0, &gpio_init_parameter);
+ 551              		.loc 1 297 5
+ 552 0028 07F11803 		add	r3, r7, #24
+ 553 002c 1A46     		mov	r2, r3
+ 554 002e 0121     		movs	r1, #1
+ 555 0030 4FF09040 		mov	r0, #1207959552
+ 556 0034 FFF7FEFF 		bl	hal_gpio_init
+ 298:../src/gd32f3x0_hal_init.c **** 
+ 299:../src/gd32f3x0_hal_init.c ****     hal_adc_struct_init(HAL_ADC_INIT_STRUCT, &adc_init_parameter);
+ 557              		.loc 1 299 5
+ 558 0038 3B1D     		adds	r3, r7, #4
+ 559 003a 1946     		mov	r1, r3
+ 560 003c 0020     		movs	r0, #0
+ 561 003e FFF7FEFF 		bl	hal_adc_struct_init
+ 300:../src/gd32f3x0_hal_init.c ****     hal_adc_struct_init(HAL_ADC_DEV_STRUCT, &adc_info);
+ 562              		.loc 1 300 5
+ 563 0042 0A49     		ldr	r1, .L17
+ 564 0044 0820     		movs	r0, #8
+ 565 0046 FFF7FEFF 		bl	hal_adc_struct_init
+ 301:../src/gd32f3x0_hal_init.c ****     adc_init_parameter.data_alignment = ADC_LSB_ALIGNMENT;
+ 566              		.loc 1 301 39
+ 567 004a 0023     		movs	r3, #0
+ 568 004c 7B60     		str	r3, [r7, #4]
+ 302:../src/gd32f3x0_hal_init.c ****     adc_init_parameter.resolution = ADC_RESOLUTION_12B;
+ 569              		.loc 1 302 35
+ 570 004e 0023     		movs	r3, #0
+ 571 0050 BB60     		str	r3, [r7, #8]
+ 303:../src/gd32f3x0_hal_init.c ****     adc_init_parameter.scan_mode = DISABLE;
+ 572              		.loc 1 303 34
+ 573 0052 0023     		movs	r3, #0
+ 574 0054 3B73     		strb	r3, [r7, #12]
+ 304:../src/gd32f3x0_hal_init.c ****     adc_init_parameter.hardware_oversampling = DISABLE;
+ 575              		.loc 1 304 46
+ 576 0056 0023     		movs	r3, #0
+ 577 0058 7B73     		strb	r3, [r7, #13]
+ 305:../src/gd32f3x0_hal_init.c ****     hal_adc_init(&adc_info, &adc_init_parameter);
+ 578              		.loc 1 305 5
+ 579 005a 3B1D     		adds	r3, r7, #4
+ 580 005c 1946     		mov	r1, r3
+ 581 005e 0348     		ldr	r0, .L17
+ 582 0060 FFF7FEFF 		bl	hal_adc_init
+ 306:../src/gd32f3x0_hal_init.c **** 
+ 307:../src/gd32f3x0_hal_init.c ****     /* user code [adc_init local 1] begin */
+ 308:../src/gd32f3x0_hal_init.c **** 
+ 309:../src/gd32f3x0_hal_init.c ****     /* user code [adc_init local 1] end */
+ 310:../src/gd32f3x0_hal_init.c **** }
+ 583              		.loc 1 310 1
+ 584 0064 00BF     		nop
+ 585 0066 2837     		adds	r7, r7, #40
+ 586              		.cfi_def_cfa_offset 8
+ 587 0068 BD46     		mov	sp, r7
+ 588              		.cfi_def_cfa_register 13
+ 589              		@ sp needed
+ 590 006a 80BD     		pop	{r7, pc}
+ 591              	.L18:
+ 592              		.align	2
+ 593              	.L17:
+ 594 006c 00000000 		.word	adc_info
+ 595              		.cfi_endproc
+ 596              	.LFE123:
+ 598              		.section	.text.msd_adc_deinit,"ax",%progbits
+ 599              		.align	1
+ 600              		.global	msd_adc_deinit
+ 601              		.syntax unified
+ 602              		.thumb
+ 603              		.thumb_func
+ 604              		.fpu softvfp
+ 606              	msd_adc_deinit:
+ 607              	.LFB124:
+ 311:../src/gd32f3x0_hal_init.c **** 
+ 312:../src/gd32f3x0_hal_init.c **** /*!
+ 313:../src/gd32f3x0_hal_init.c ****     \brief      ADC deinitialization function
+ 314:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 315:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 316:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 317:../src/gd32f3x0_hal_init.c **** */
+ 318:../src/gd32f3x0_hal_init.c **** void msd_adc_deinit(void)
+ 319:../src/gd32f3x0_hal_init.c **** {
+ 608              		.loc 1 319 1
+ 609              		.cfi_startproc
+ 610              		@ args = 0, pretend = 0, frame = 0
+ 611              		@ frame_needed = 1, uses_anonymous_args = 0
+ 612 0000 80B5     		push	{r7, lr}
+ 613              		.cfi_def_cfa_offset 8
+ 614              		.cfi_offset 7, -8
+ 615              		.cfi_offset 14, -4
+ 616 0002 00AF     		add	r7, sp, #0
+ 617              		.cfi_def_cfa_register 7
+ 320:../src/gd32f3x0_hal_init.c ****     /* user code [adc_deinit local 0] begin */
+ 321:../src/gd32f3x0_hal_init.c **** 
+ 322:../src/gd32f3x0_hal_init.c ****     /* user code [adc_deinit local 0] end */
+ 323:../src/gd32f3x0_hal_init.c **** 
+ 324:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_ADC);
+ 618              		.loc 1 324 5
+ 619 0004 40F20960 		movw	r0, #1545
+ 620 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 325:../src/gd32f3x0_hal_init.c **** 
+ 326:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_0);
+ 621              		.loc 1 326 5
+ 622 000c 0121     		movs	r1, #1
+ 623 000e 4FF09040 		mov	r0, #1207959552
+ 624 0012 FFF7FEFF 		bl	hal_gpio_deinit
+ 327:../src/gd32f3x0_hal_init.c **** 
+ 328:../src/gd32f3x0_hal_init.c ****     hal_adc_deinit(&adc_info);
+ 625              		.loc 1 328 5
+ 626 0016 0248     		ldr	r0, .L20
+ 627 0018 FFF7FEFF 		bl	hal_adc_deinit
+ 329:../src/gd32f3x0_hal_init.c **** 
+ 330:../src/gd32f3x0_hal_init.c ****     /* user code [adc_deinit local 1] begin */
+ 331:../src/gd32f3x0_hal_init.c **** 
+ 332:../src/gd32f3x0_hal_init.c ****     /* user code [adc_deinit local 1] end */
+ 333:../src/gd32f3x0_hal_init.c **** }
+ 628              		.loc 1 333 1
+ 629 001c 00BF     		nop
+ 630 001e 80BD     		pop	{r7, pc}
+ 631              	.L21:
+ 632              		.align	2
+ 633              	.L20:
+ 634 0020 00000000 		.word	adc_info
+ 635              		.cfi_endproc
+ 636              	.LFE124:
+ 638              		.section	.text.msd_i2c0_init,"ax",%progbits
+ 639              		.align	1
+ 640              		.global	msd_i2c0_init
+ 641              		.syntax unified
+ 642              		.thumb
+ 643              		.thumb_func
+ 644              		.fpu softvfp
+ 646              	msd_i2c0_init:
+ 647              	.LFB125:
+ 334:../src/gd32f3x0_hal_init.c **** 
+ 335:../src/gd32f3x0_hal_init.c **** /*!
+ 336:../src/gd32f3x0_hal_init.c ****     \brief      I2C0 initialization function
+ 337:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 338:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 339:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 340:../src/gd32f3x0_hal_init.c **** */
+ 341:../src/gd32f3x0_hal_init.c **** void msd_i2c0_init(void)
+ 342:../src/gd32f3x0_hal_init.c **** {
+ 648              		.loc 1 342 1
+ 649              		.cfi_startproc
+ 650              		@ args = 0, pretend = 0, frame = 48
+ 651              		@ frame_needed = 1, uses_anonymous_args = 0
+ 652 0000 80B5     		push	{r7, lr}
+ 653              		.cfi_def_cfa_offset 8
+ 654              		.cfi_offset 7, -8
+ 655              		.cfi_offset 14, -4
+ 656 0002 8CB0     		sub	sp, sp, #48
+ 657              		.cfi_def_cfa_offset 56
+ 658 0004 00AF     		add	r7, sp, #0
+ 659              		.cfi_def_cfa_register 7
+ 343:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_init local 0] begin */
+ 344:../src/gd32f3x0_hal_init.c **** 
+ 345:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_init local 0] end */
+ 346:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 347:../src/gd32f3x0_hal_init.c **** 
+ 348:../src/gd32f3x0_hal_init.c ****     hal_i2c_init_struct i2c0_init_parameter;
+ 349:../src/gd32f3x0_hal_init.c **** 
+ 350:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_I2C0);
+ 660              		.loc 1 350 5
+ 661 0006 40F21570 		movw	r0, #1813
+ 662 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 351:../src/gd32f3x0_hal_init.c **** 
+ 352:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 663              		.loc 1 352 5
+ 664 000e 07F12003 		add	r3, r7, #32
+ 665 0012 1846     		mov	r0, r3
+ 666 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 353:../src/gd32f3x0_hal_init.c **** 
+ 354:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_OD;
+ 667              		.loc 1 354 30
+ 668 0018 1223     		movs	r3, #18
+ 669 001a 3B62     		str	r3, [r7, #32]
+ 355:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_UP;
+ 670              		.loc 1 355 30
+ 671 001c 0123     		movs	r3, #1
+ 672 001e 7B62     		str	r3, [r7, #36]
+ 356:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 673              		.loc 1 356 32
+ 674 0020 0323     		movs	r3, #3
+ 675 0022 BB62     		str	r3, [r7, #40]
+ 357:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 676              		.loc 1 357 28
+ 677 0024 0123     		movs	r3, #1
+ 678 0026 FB62     		str	r3, [r7, #44]
+ 358:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_7, &gpio_init_parameter);
+ 679              		.loc 1 358 5
+ 680 0028 07F12003 		add	r3, r7, #32
+ 681 002c 1A46     		mov	r2, r3
+ 682 002e 8021     		movs	r1, #128
+ 683 0030 1A48     		ldr	r0, .L23
+ 684 0032 FFF7FEFF 		bl	hal_gpio_init
+ 359:../src/gd32f3x0_hal_init.c **** 
+ 360:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_OD;
+ 685              		.loc 1 360 30
+ 686 0036 1223     		movs	r3, #18
+ 687 0038 3B62     		str	r3, [r7, #32]
+ 361:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_UP;
+ 688              		.loc 1 361 30
+ 689 003a 0123     		movs	r3, #1
+ 690 003c 7B62     		str	r3, [r7, #36]
+ 362:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 691              		.loc 1 362 32
+ 692 003e 0323     		movs	r3, #3
+ 693 0040 BB62     		str	r3, [r7, #40]
+ 363:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 694              		.loc 1 363 28
+ 695 0042 0123     		movs	r3, #1
+ 696 0044 FB62     		str	r3, [r7, #44]
+ 364:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_6, &gpio_init_parameter);
+ 697              		.loc 1 364 5
+ 698 0046 07F12003 		add	r3, r7, #32
+ 699 004a 1A46     		mov	r2, r3
+ 700 004c 4021     		movs	r1, #64
+ 701 004e 1348     		ldr	r0, .L23
+ 702 0050 FFF7FEFF 		bl	hal_gpio_init
+ 365:../src/gd32f3x0_hal_init.c **** 
+ 366:../src/gd32f3x0_hal_init.c ****     hal_i2c_struct_init(HAL_I2C_INIT_STRUCT, &i2c0_init_parameter);
+ 703              		.loc 1 366 5
+ 704 0054 3B46     		mov	r3, r7
+ 705 0056 1946     		mov	r1, r3
+ 706 0058 0020     		movs	r0, #0
+ 707 005a FFF7FEFF 		bl	hal_i2c_struct_init
+ 367:../src/gd32f3x0_hal_init.c ****     hal_i2c_struct_init(HAL_I2C_DEV_STRUCT, &i2c0_info);
+ 708              		.loc 1 367 5
+ 709 005e 1049     		ldr	r1, .L23+4
+ 710 0060 0120     		movs	r0, #1
+ 711 0062 FFF7FEFF 		bl	hal_i2c_struct_init
+ 368:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.duty_cycle = I2C_DTCY_2;
+ 712              		.loc 1 368 36
+ 713 0066 0023     		movs	r3, #0
+ 714 0068 7B60     		str	r3, [r7, #4]
+ 369:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.address_format = I2C_ADDFORMAT_7BITS;
+ 715              		.loc 1 369 40
+ 716 006a 0023     		movs	r3, #0
+ 717 006c BB60     		str	r3, [r7, #8]
+ 370:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.dual_address = I2C_DUADEN_DISABLE;
+ 718              		.loc 1 370 38
+ 719 006e 0023     		movs	r3, #0
+ 720 0070 3B61     		str	r3, [r7, #16]
+ 371:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.own_address1 = 0x00;
+ 721              		.loc 1 371 38
+ 722 0072 0023     		movs	r3, #0
+ 723 0074 FB60     		str	r3, [r7, #12]
+ 372:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.own_address2 = 0x00;
+ 724              		.loc 1 372 38
+ 725 0076 0023     		movs	r3, #0
+ 726 0078 7B61     		str	r3, [r7, #20]
+ 373:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.general_call = I2C_GCEN_DISABLE;
+ 727              		.loc 1 373 38
+ 728 007a 0023     		movs	r3, #0
+ 729 007c BB61     		str	r3, [r7, #24]
+ 374:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.no_stretch = I2C_SCLSTRETCH_DISABLE;
+ 730              		.loc 1 374 36
+ 731 007e 8023     		movs	r3, #128
+ 732 0080 FB61     		str	r3, [r7, #28]
+ 375:../src/gd32f3x0_hal_init.c ****     i2c0_init_parameter.clock_speed = 100000;
+ 733              		.loc 1 375 37
+ 734 0082 084B     		ldr	r3, .L23+8
+ 735 0084 3B60     		str	r3, [r7]
+ 376:../src/gd32f3x0_hal_init.c ****     hal_i2c_init(&i2c0_info, I2C0, &i2c0_init_parameter);
+ 736              		.loc 1 376 5
+ 737 0086 3B46     		mov	r3, r7
+ 738 0088 1A46     		mov	r2, r3
+ 739 008a 0749     		ldr	r1, .L23+12
+ 740 008c 0448     		ldr	r0, .L23+4
+ 741 008e FFF7FEFF 		bl	hal_i2c_init
+ 377:../src/gd32f3x0_hal_init.c **** 
+ 378:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_init local 1] begin */
+ 379:../src/gd32f3x0_hal_init.c **** 
+ 380:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_init local 1] end */
+ 381:../src/gd32f3x0_hal_init.c **** }
+ 742              		.loc 1 381 1
+ 743 0092 00BF     		nop
+ 744 0094 3037     		adds	r7, r7, #48
+ 745              		.cfi_def_cfa_offset 8
+ 746 0096 BD46     		mov	sp, r7
+ 747              		.cfi_def_cfa_register 13
+ 748              		@ sp needed
+ 749 0098 80BD     		pop	{r7, pc}
+ 750              	.L24:
+ 751 009a 00BF     		.align	2
+ 752              	.L23:
+ 753 009c 00040048 		.word	1207960576
+ 754 00a0 00000000 		.word	i2c0_info
+ 755 00a4 A0860100 		.word	100000
+ 756 00a8 00540040 		.word	1073763328
+ 757              		.cfi_endproc
+ 758              	.LFE125:
+ 760              		.section	.text.msd_i2c0_deinit,"ax",%progbits
+ 761              		.align	1
+ 762              		.global	msd_i2c0_deinit
+ 763              		.syntax unified
+ 764              		.thumb
+ 765              		.thumb_func
+ 766              		.fpu softvfp
+ 768              	msd_i2c0_deinit:
+ 769              	.LFB126:
+ 382:../src/gd32f3x0_hal_init.c **** 
+ 383:../src/gd32f3x0_hal_init.c **** /*!
+ 384:../src/gd32f3x0_hal_init.c ****     \brief      I2C0 deinitialization function
+ 385:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 386:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 387:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 388:../src/gd32f3x0_hal_init.c **** */
+ 389:../src/gd32f3x0_hal_init.c **** void msd_i2c0_deinit(void)
+ 390:../src/gd32f3x0_hal_init.c **** {
+ 770              		.loc 1 390 1
+ 771              		.cfi_startproc
+ 772              		@ args = 0, pretend = 0, frame = 0
+ 773              		@ frame_needed = 1, uses_anonymous_args = 0
+ 774 0000 80B5     		push	{r7, lr}
+ 775              		.cfi_def_cfa_offset 8
+ 776              		.cfi_offset 7, -8
+ 777              		.cfi_offset 14, -4
+ 778 0002 00AF     		add	r7, sp, #0
+ 779              		.cfi_def_cfa_register 7
+ 391:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_deinit local 0] begin */
+ 392:../src/gd32f3x0_hal_init.c **** 
+ 393:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_deinit local 0] end */
+ 394:../src/gd32f3x0_hal_init.c **** 
+ 395:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_I2C0);
+ 780              		.loc 1 395 5
+ 781 0004 40F21570 		movw	r0, #1813
+ 782 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 396:../src/gd32f3x0_hal_init.c **** 
+ 397:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_7);
+ 783              		.loc 1 397 5
+ 784 000c 8021     		movs	r1, #128
+ 785 000e 0648     		ldr	r0, .L26
+ 786 0010 FFF7FEFF 		bl	hal_gpio_deinit
+ 398:../src/gd32f3x0_hal_init.c **** 
+ 399:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_6);
+ 787              		.loc 1 399 5
+ 788 0014 4021     		movs	r1, #64
+ 789 0016 0448     		ldr	r0, .L26
+ 790 0018 FFF7FEFF 		bl	hal_gpio_deinit
+ 400:../src/gd32f3x0_hal_init.c **** 
+ 401:../src/gd32f3x0_hal_init.c ****     hal_i2c_deinit(&i2c0_info);
+ 791              		.loc 1 401 5
+ 792 001c 0348     		ldr	r0, .L26+4
+ 793 001e FFF7FEFF 		bl	hal_i2c_deinit
+ 402:../src/gd32f3x0_hal_init.c **** 
+ 403:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_deinit local 1] begin */
+ 404:../src/gd32f3x0_hal_init.c **** 
+ 405:../src/gd32f3x0_hal_init.c ****     /* user code [i2c0_deinit local 1] end */
+ 406:../src/gd32f3x0_hal_init.c **** }
+ 794              		.loc 1 406 1
+ 795 0022 00BF     		nop
+ 796 0024 80BD     		pop	{r7, pc}
+ 797              	.L27:
+ 798 0026 00BF     		.align	2
+ 799              	.L26:
+ 800 0028 00040048 		.word	1207960576
+ 801 002c 00000000 		.word	i2c0_info
+ 802              		.cfi_endproc
+ 803              	.LFE126:
+ 805              		.section	.text.msd_spi1_init,"ax",%progbits
+ 806              		.align	1
+ 807              		.global	msd_spi1_init
+ 808              		.syntax unified
+ 809              		.thumb
+ 810              		.thumb_func
+ 811              		.fpu softvfp
+ 813              	msd_spi1_init:
+ 814              	.LFB127:
+ 407:../src/gd32f3x0_hal_init.c **** 
+ 408:../src/gd32f3x0_hal_init.c **** /*!
+ 409:../src/gd32f3x0_hal_init.c ****     \brief      SPI1 initialization function
+ 410:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 411:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 412:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 413:../src/gd32f3x0_hal_init.c **** */
+ 414:../src/gd32f3x0_hal_init.c **** void msd_spi1_init(void)
+ 415:../src/gd32f3x0_hal_init.c **** {
+ 815              		.loc 1 415 1
+ 816              		.cfi_startproc
+ 817              		@ args = 0, pretend = 0, frame = 64
+ 818              		@ frame_needed = 1, uses_anonymous_args = 0
+ 819 0000 80B5     		push	{r7, lr}
+ 820              		.cfi_def_cfa_offset 8
+ 821              		.cfi_offset 7, -8
+ 822              		.cfi_offset 14, -4
+ 823 0002 90B0     		sub	sp, sp, #64
+ 824              		.cfi_def_cfa_offset 72
+ 825 0004 00AF     		add	r7, sp, #0
+ 826              		.cfi_def_cfa_register 7
+ 416:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_init local 0] begin */
+ 417:../src/gd32f3x0_hal_init.c **** 
+ 418:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_init local 0] end */
+ 419:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 420:../src/gd32f3x0_hal_init.c **** 
+ 421:../src/gd32f3x0_hal_init.c ****     hal_spi_init_struct spi1_init_parameter;
+ 422:../src/gd32f3x0_hal_init.c **** 
+ 423:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_SPI1);
+ 827              		.loc 1 423 5
+ 828 0006 40F20E70 		movw	r0, #1806
+ 829 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 424:../src/gd32f3x0_hal_init.c **** 
+ 425:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 830              		.loc 1 425 5
+ 831 000e 07F13003 		add	r3, r7, #48
+ 832 0012 1846     		mov	r0, r3
+ 833 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 426:../src/gd32f3x0_hal_init.c **** 
+ 427:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 834              		.loc 1 427 30
+ 835 0018 0223     		movs	r3, #2
+ 836 001a 3B63     		str	r3, [r7, #48]
+ 428:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 837              		.loc 1 428 30
+ 838 001c 0023     		movs	r3, #0
+ 839 001e 7B63     		str	r3, [r7, #52]
+ 429:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 840              		.loc 1 429 32
+ 841 0020 0323     		movs	r3, #3
+ 842 0022 BB63     		str	r3, [r7, #56]
+ 430:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 843              		.loc 1 430 28
+ 844 0024 0023     		movs	r3, #0
+ 845 0026 FB63     		str	r3, [r7, #60]
+ 431:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_14, &gpio_init_parameter);
+ 846              		.loc 1 431 5
+ 847 0028 07F13003 		add	r3, r7, #48
+ 848 002c 1A46     		mov	r2, r3
+ 849 002e 4FF48041 		mov	r1, #16384
+ 850 0032 3248     		ldr	r0, .L29
+ 851 0034 FFF7FEFF 		bl	hal_gpio_init
+ 432:../src/gd32f3x0_hal_init.c **** 
+ 433:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 852              		.loc 1 433 30
+ 853 0038 0223     		movs	r3, #2
+ 854 003a 3B63     		str	r3, [r7, #48]
+ 434:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 855              		.loc 1 434 30
+ 856 003c 0023     		movs	r3, #0
+ 857 003e 7B63     		str	r3, [r7, #52]
+ 435:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 858              		.loc 1 435 32
+ 859 0040 0323     		movs	r3, #3
+ 860 0042 BB63     		str	r3, [r7, #56]
+ 436:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 861              		.loc 1 436 28
+ 862 0044 0023     		movs	r3, #0
+ 863 0046 FB63     		str	r3, [r7, #60]
+ 437:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_13, &gpio_init_parameter);
+ 864              		.loc 1 437 5
+ 865 0048 07F13003 		add	r3, r7, #48
+ 866 004c 1A46     		mov	r2, r3
+ 867 004e 4FF40051 		mov	r1, #8192
+ 868 0052 2A48     		ldr	r0, .L29
+ 869 0054 FFF7FEFF 		bl	hal_gpio_init
+ 438:../src/gd32f3x0_hal_init.c **** 
+ 439:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 870              		.loc 1 439 30
+ 871 0058 0223     		movs	r3, #2
+ 872 005a 3B63     		str	r3, [r7, #48]
+ 440:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 873              		.loc 1 440 30
+ 874 005c 0023     		movs	r3, #0
+ 875 005e 7B63     		str	r3, [r7, #52]
+ 441:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 876              		.loc 1 441 32
+ 877 0060 0323     		movs	r3, #3
+ 878 0062 BB63     		str	r3, [r7, #56]
+ 442:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_0;
+ 879              		.loc 1 442 28
+ 880 0064 0023     		movs	r3, #0
+ 881 0066 FB63     		str	r3, [r7, #60]
+ 443:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_15, &gpio_init_parameter);
+ 882              		.loc 1 443 5
+ 883 0068 07F13003 		add	r3, r7, #48
+ 884 006c 1A46     		mov	r2, r3
+ 885 006e 4FF40041 		mov	r1, #32768
+ 886 0072 2248     		ldr	r0, .L29
+ 887 0074 FFF7FEFF 		bl	hal_gpio_init
+ 444:../src/gd32f3x0_hal_init.c **** 
+ 445:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 888              		.loc 1 445 30
+ 889 0078 0223     		movs	r3, #2
+ 890 007a 3B63     		str	r3, [r7, #48]
+ 446:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 891              		.loc 1 446 30
+ 892 007c 0023     		movs	r3, #0
+ 893 007e 7B63     		str	r3, [r7, #52]
+ 447:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 894              		.loc 1 447 32
+ 895 0080 0323     		movs	r3, #3
+ 896 0082 BB63     		str	r3, [r7, #56]
+ 448:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_6;
+ 897              		.loc 1 448 28
+ 898 0084 0623     		movs	r3, #6
+ 899 0086 FB63     		str	r3, [r7, #60]
+ 449:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_11, &gpio_init_parameter);
+ 900              		.loc 1 449 5
+ 901 0088 07F13003 		add	r3, r7, #48
+ 902 008c 1A46     		mov	r2, r3
+ 903 008e 4FF40061 		mov	r1, #2048
+ 904 0092 4FF09040 		mov	r0, #1207959552
+ 905 0096 FFF7FEFF 		bl	hal_gpio_init
+ 450:../src/gd32f3x0_hal_init.c **** 
+ 451:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 906              		.loc 1 451 30
+ 907 009a 0223     		movs	r3, #2
+ 908 009c 3B63     		str	r3, [r7, #48]
+ 452:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 909              		.loc 1 452 30
+ 910 009e 0023     		movs	r3, #0
+ 911 00a0 7B63     		str	r3, [r7, #52]
+ 453:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 912              		.loc 1 453 32
+ 913 00a2 0323     		movs	r3, #3
+ 914 00a4 BB63     		str	r3, [r7, #56]
+ 454:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_6;
+ 915              		.loc 1 454 28
+ 916 00a6 0623     		movs	r3, #6
+ 917 00a8 FB63     		str	r3, [r7, #60]
+ 455:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_12, &gpio_init_parameter);
+ 918              		.loc 1 455 5
+ 919 00aa 07F13003 		add	r3, r7, #48
+ 920 00ae 1A46     		mov	r2, r3
+ 921 00b0 4FF48051 		mov	r1, #4096
+ 922 00b4 4FF09040 		mov	r0, #1207959552
+ 923 00b8 FFF7FEFF 		bl	hal_gpio_init
+ 456:../src/gd32f3x0_hal_init.c **** 
+ 457:../src/gd32f3x0_hal_init.c ****     hal_spi_struct_init(HAL_SPI_INIT_STRUCT, &spi1_init_parameter);
+ 924              		.loc 1 457 5
+ 925 00bc 3B1D     		adds	r3, r7, #4
+ 926 00be 1946     		mov	r1, r3
+ 927 00c0 0020     		movs	r0, #0
+ 928 00c2 FFF7FEFF 		bl	hal_spi_struct_init
+ 458:../src/gd32f3x0_hal_init.c ****     hal_spi_struct_init(HAL_SPI_DEV_STRUCT, &spi1_info);
+ 929              		.loc 1 458 5
+ 930 00c6 0E49     		ldr	r1, .L29+4
+ 931 00c8 0120     		movs	r0, #1
+ 932 00ca FFF7FEFF 		bl	hal_spi_struct_init
+ 459:../src/gd32f3x0_hal_init.c ****     spi1_init_parameter.prescaler = SPI_PSC_4;
+ 933              		.loc 1 459 35
+ 934 00ce 0823     		movs	r3, #8
+ 935 00d0 3B77     		strb	r3, [r7, #28]
+ 460:../src/gd32f3x0_hal_init.c ****     spi1_init_parameter.clock_polarity_phase = SPI_CK_PL_LOW_PH_1EDGE;
+ 936              		.loc 1 460 46
+ 937 00d2 0023     		movs	r3, #0
+ 938 00d4 BB61     		str	r3, [r7, #24]
+ 461:../src/gd32f3x0_hal_init.c ****     spi1_init_parameter.device_mode = SPI_MASTER;
+ 939              		.loc 1 461 37
+ 940 00d6 4FF48273 		mov	r3, #260
+ 941 00da 7B60     		str	r3, [r7, #4]
+ 462:../src/gd32f3x0_hal_init.c ****     spi1_init_parameter.trans_mode = SPI_TRANSMODE_QUADRECEIVE;
+ 942              		.loc 1 462 36
+ 943 00dc 0723     		movs	r3, #7
+ 944 00de 3B81     		strh	r3, [r7, #8]	@ movhi
+ 463:../src/gd32f3x0_hal_init.c ****     spi1_init_parameter.nss = SPI_NSS_SOFT;
+ 945              		.loc 1 463 29
+ 946 00e0 4FF40073 		mov	r3, #512
+ 947 00e4 3B61     		str	r3, [r7, #16]
+ 464:../src/gd32f3x0_hal_init.c ****     hal_spi_init(&spi1_info, SPI1, &spi1_init_parameter);
+ 948              		.loc 1 464 5
+ 949 00e6 3B1D     		adds	r3, r7, #4
+ 950 00e8 1A46     		mov	r2, r3
+ 951 00ea 0649     		ldr	r1, .L29+8
+ 952 00ec 0448     		ldr	r0, .L29+4
+ 953 00ee FFF7FEFF 		bl	hal_spi_init
+ 465:../src/gd32f3x0_hal_init.c **** 
+ 466:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_init local 1] begin */
+ 467:../src/gd32f3x0_hal_init.c **** 
+ 468:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_init local 1] end */
+ 469:../src/gd32f3x0_hal_init.c **** }
+ 954              		.loc 1 469 1
+ 955 00f2 00BF     		nop
+ 956 00f4 4037     		adds	r7, r7, #64
+ 957              		.cfi_def_cfa_offset 8
+ 958 00f6 BD46     		mov	sp, r7
+ 959              		.cfi_def_cfa_register 13
+ 960              		@ sp needed
+ 961 00f8 80BD     		pop	{r7, pc}
+ 962              	.L30:
+ 963 00fa 00BF     		.align	2
+ 964              	.L29:
+ 965 00fc 00040048 		.word	1207960576
+ 966 0100 00000000 		.word	spi1_info
+ 967 0104 00380040 		.word	1073756160
+ 968              		.cfi_endproc
+ 969              	.LFE127:
+ 971              		.section	.text.msd_spi1_deinit,"ax",%progbits
+ 972              		.align	1
+ 973              		.global	msd_spi1_deinit
+ 974              		.syntax unified
+ 975              		.thumb
+ 976              		.thumb_func
+ 977              		.fpu softvfp
+ 979              	msd_spi1_deinit:
+ 980              	.LFB128:
+ 470:../src/gd32f3x0_hal_init.c **** 
+ 471:../src/gd32f3x0_hal_init.c **** /*!
+ 472:../src/gd32f3x0_hal_init.c ****     \brief      SPI1 deinitialization function
+ 473:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 474:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 475:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 476:../src/gd32f3x0_hal_init.c **** */
+ 477:../src/gd32f3x0_hal_init.c **** void msd_spi1_deinit(void)
+ 478:../src/gd32f3x0_hal_init.c **** {
+ 981              		.loc 1 478 1
+ 982              		.cfi_startproc
+ 983              		@ args = 0, pretend = 0, frame = 0
+ 984              		@ frame_needed = 1, uses_anonymous_args = 0
+ 985 0000 80B5     		push	{r7, lr}
+ 986              		.cfi_def_cfa_offset 8
+ 987              		.cfi_offset 7, -8
+ 988              		.cfi_offset 14, -4
+ 989 0002 00AF     		add	r7, sp, #0
+ 990              		.cfi_def_cfa_register 7
+ 479:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_deinit local 0] begin */
+ 480:../src/gd32f3x0_hal_init.c **** 
+ 481:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_deinit local 0] end */
+ 482:../src/gd32f3x0_hal_init.c **** 
+ 483:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_SPI1);
+ 991              		.loc 1 483 5
+ 992 0004 40F20E70 		movw	r0, #1806
+ 993 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 484:../src/gd32f3x0_hal_init.c **** 
+ 485:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_14);
+ 994              		.loc 1 485 5
+ 995 000c 4FF48041 		mov	r1, #16384
+ 996 0010 0E48     		ldr	r0, .L32
+ 997 0012 FFF7FEFF 		bl	hal_gpio_deinit
+ 486:../src/gd32f3x0_hal_init.c **** 
+ 487:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_13);
+ 998              		.loc 1 487 5
+ 999 0016 4FF40051 		mov	r1, #8192
+ 1000 001a 0C48     		ldr	r0, .L32
+ 1001 001c FFF7FEFF 		bl	hal_gpio_deinit
+ 488:../src/gd32f3x0_hal_init.c **** 
+ 489:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_15);
+ 1002              		.loc 1 489 5
+ 1003 0020 4FF40041 		mov	r1, #32768
+ 1004 0024 0948     		ldr	r0, .L32
+ 1005 0026 FFF7FEFF 		bl	hal_gpio_deinit
+ 490:../src/gd32f3x0_hal_init.c **** 
+ 491:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_11);
+ 1006              		.loc 1 491 5
+ 1007 002a 4FF40061 		mov	r1, #2048
+ 1008 002e 4FF09040 		mov	r0, #1207959552
+ 1009 0032 FFF7FEFF 		bl	hal_gpio_deinit
+ 492:../src/gd32f3x0_hal_init.c **** 
+ 493:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_12);
+ 1010              		.loc 1 493 5
+ 1011 0036 4FF48051 		mov	r1, #4096
+ 1012 003a 4FF09040 		mov	r0, #1207959552
+ 1013 003e FFF7FEFF 		bl	hal_gpio_deinit
+ 494:../src/gd32f3x0_hal_init.c **** 
+ 495:../src/gd32f3x0_hal_init.c ****     hal_spi_deinit(&spi1_info);
+ 1014              		.loc 1 495 5
+ 1015 0042 0348     		ldr	r0, .L32+4
+ 1016 0044 FFF7FEFF 		bl	hal_spi_deinit
+ 496:../src/gd32f3x0_hal_init.c **** 
+ 497:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_deinit local 1] begin */
+ 498:../src/gd32f3x0_hal_init.c **** 
+ 499:../src/gd32f3x0_hal_init.c ****     /* user code [spi1_deinit local 1] end */
+ 500:../src/gd32f3x0_hal_init.c **** }
+ 1017              		.loc 1 500 1
+ 1018 0048 00BF     		nop
+ 1019 004a 80BD     		pop	{r7, pc}
+ 1020              	.L33:
+ 1021              		.align	2
+ 1022              	.L32:
+ 1023 004c 00040048 		.word	1207960576
+ 1024 0050 00000000 		.word	spi1_info
+ 1025              		.cfi_endproc
+ 1026              	.LFE128:
+ 1028              		.section	.text.msd_timer1_init,"ax",%progbits
+ 1029              		.align	1
+ 1030              		.global	msd_timer1_init
+ 1031              		.syntax unified
+ 1032              		.thumb
+ 1033              		.thumb_func
+ 1034              		.fpu softvfp
+ 1036              	msd_timer1_init:
+ 1037              	.LFB129:
+ 501:../src/gd32f3x0_hal_init.c **** 
+ 502:../src/gd32f3x0_hal_init.c **** /*!
+ 503:../src/gd32f3x0_hal_init.c ****     \brief      TIMER1 initialization function
+ 504:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 505:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 506:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 507:../src/gd32f3x0_hal_init.c **** */
+ 508:../src/gd32f3x0_hal_init.c **** void msd_timer1_init(void)
+ 509:../src/gd32f3x0_hal_init.c **** {
+ 1038              		.loc 1 509 1
+ 1039              		.cfi_startproc
+ 1040              		@ args = 0, pretend = 0, frame = 88
+ 1041              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1042 0000 80B5     		push	{r7, lr}
+ 1043              		.cfi_def_cfa_offset 8
+ 1044              		.cfi_offset 7, -8
+ 1045              		.cfi_offset 14, -4
+ 1046 0002 96B0     		sub	sp, sp, #88
+ 1047              		.cfi_def_cfa_offset 96
+ 1048 0004 00AF     		add	r7, sp, #0
+ 1049              		.cfi_def_cfa_register 7
+ 510:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_init local 0] begin */
+ 511:../src/gd32f3x0_hal_init.c **** 
+ 512:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_init local 0] end */
+ 513:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 514:../src/gd32f3x0_hal_init.c **** 
+ 515:../src/gd32f3x0_hal_init.c ****     hal_timer_init_struct timer1_init_parameter;
+ 516:../src/gd32f3x0_hal_init.c ****     hal_timer_clock_source_struct timer1_clock_source_parameter;
+ 517:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_struct timer1_output_compare_parameter;
+ 518:../src/gd32f3x0_hal_init.c **** 
+ 519:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_TIMER1);
+ 1050              		.loc 1 519 5
+ 1051 0006 4FF4E060 		mov	r0, #1792
+ 1052 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 520:../src/gd32f3x0_hal_init.c **** 
+ 521:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 1053              		.loc 1 521 5
+ 1054 000e 07F14803 		add	r3, r7, #72
+ 1055 0012 1846     		mov	r0, r3
+ 1056 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 522:../src/gd32f3x0_hal_init.c **** 
+ 523:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1057              		.loc 1 523 30
+ 1058 0018 0223     		movs	r3, #2
+ 1059 001a BB64     		str	r3, [r7, #72]
+ 524:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1060              		.loc 1 524 30
+ 1061 001c 0023     		movs	r3, #0
+ 1062 001e FB64     		str	r3, [r7, #76]
+ 525:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1063              		.loc 1 525 32
+ 1064 0020 0323     		movs	r3, #3
+ 1065 0022 3B65     		str	r3, [r7, #80]
+ 526:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_2;
+ 1066              		.loc 1 526 28
+ 1067 0024 0223     		movs	r3, #2
+ 1068 0026 7B65     		str	r3, [r7, #84]
+ 527:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_11, &gpio_init_parameter);
+ 1069              		.loc 1 527 5
+ 1070 0028 07F14803 		add	r3, r7, #72
+ 1071 002c 1A46     		mov	r2, r3
+ 1072 002e 4FF40061 		mov	r1, #2048
+ 1073 0032 2648     		ldr	r0, .L35
+ 1074 0034 FFF7FEFF 		bl	hal_gpio_init
+ 528:../src/gd32f3x0_hal_init.c **** 
+ 529:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_INIT_STRUCT, &timer1_init_parameter);
+ 1075              		.loc 1 529 5
+ 1076 0038 07F12C03 		add	r3, r7, #44
+ 1077 003c 1946     		mov	r1, r3
+ 1078 003e 0020     		movs	r0, #0
+ 1079 0040 FFF7FEFF 		bl	hal_timer_struct_init
+ 530:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_DEV_STRUCT, &timer1_info);
+ 1080              		.loc 1 530 5
+ 1081 0044 2249     		ldr	r1, .L35+4
+ 1082 0046 0E20     		movs	r0, #14
+ 1083 0048 FFF7FEFF 		bl	hal_timer_struct_init
+ 531:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_CLOCK_SOURCE_STRUCT, &timer1_clock_source_parameter);
+ 1084              		.loc 1 531 5
+ 1085 004c 07F11C03 		add	r3, r7, #28
+ 1086 0050 1946     		mov	r1, r3
+ 1087 0052 0520     		movs	r0, #5
+ 1088 0054 FFF7FEFF 		bl	hal_timer_struct_init
+ 532:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_OUTPUT_COMPARE_STRUCT, &timer1_output_compare_parameter);
+ 1089              		.loc 1 532 5
+ 1090 0058 3B1D     		adds	r3, r7, #4
+ 1091 005a 1946     		mov	r1, r3
+ 1092 005c 0220     		movs	r0, #2
+ 1093 005e FFF7FEFF 		bl	hal_timer_struct_init
+ 533:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.prescaler = 0;
+ 1094              		.loc 1 533 37
+ 1095 0062 0023     		movs	r3, #0
+ 1096 0064 BB85     		strh	r3, [r7, #44]	@ movhi
+ 534:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.alignedmode = TIMER_COUNTER_EDGE;
+ 1097              		.loc 1 534 39
+ 1098 0066 0023     		movs	r3, #0
+ 1099 0068 FB85     		strh	r3, [r7, #46]	@ movhi
+ 535:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.counter_direction = TIMER_COUNTER_UP;
+ 1100              		.loc 1 535 45
+ 1101 006a 0023     		movs	r3, #0
+ 1102 006c 3B86     		strh	r3, [r7, #48]	@ movhi
+ 536:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.period = 65535;
+ 1103              		.loc 1 536 34
+ 1104 006e 4FF6FF73 		movw	r3, #65535
+ 1105 0072 7B63     		str	r3, [r7, #52]
+ 537:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.clock_division = TIMER_CKDIV_DIV1;
+ 1106              		.loc 1 537 42
+ 1107 0074 0023     		movs	r3, #0
+ 1108 0076 3B87     		strh	r3, [r7, #56]	@ movhi
+ 538:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.autoreload_shadow = TIMER_CARL_SHADOW_DISABLE;
+ 1109              		.loc 1 538 45
+ 1110 0078 0023     		movs	r3, #0
+ 1111 007a FB63     		str	r3, [r7, #60]
+ 539:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.master_slave_mode = DISABLE;
+ 1112              		.loc 1 539 45
+ 1113 007c 0023     		movs	r3, #0
+ 1114 007e 3B64     		str	r3, [r7, #64]
+ 540:../src/gd32f3x0_hal_init.c ****     timer1_init_parameter.trgo_selection = TIMER_TRI_OUT_SRC_RESET;
+ 1115              		.loc 1 540 42
+ 1116 0080 0023     		movs	r3, #0
+ 1117 0082 87F84430 		strb	r3, [r7, #68]
+ 541:../src/gd32f3x0_hal_init.c ****     hal_timer_init(&timer1_info, TIMER1, &timer1_init_parameter);
+ 1118              		.loc 1 541 5
+ 1119 0086 07F12C03 		add	r3, r7, #44
+ 1120 008a 1A46     		mov	r2, r3
+ 1121 008c 4FF08041 		mov	r1, #1073741824
+ 1122 0090 0F48     		ldr	r0, .L35+4
+ 1123 0092 FFF7FEFF 		bl	hal_timer_init
+ 542:../src/gd32f3x0_hal_init.c ****     timer1_clock_source_parameter.clock_source = TIMER_CLOCK_SOURCE_CK_TIMER;
+ 1124              		.loc 1 542 48
+ 1125 0096 0123     		movs	r3, #1
+ 1126 0098 BB83     		strh	r3, [r7, #28]	@ movhi
+ 543:../src/gd32f3x0_hal_init.c ****     hal_timer_clock_source_config(&timer1_info, &timer1_clock_source_parameter);
+ 1127              		.loc 1 543 5
+ 1128 009a 07F11C03 		add	r3, r7, #28
+ 1129 009e 1946     		mov	r1, r3
+ 1130 00a0 0B48     		ldr	r0, .L35+4
+ 1131 00a2 FFF7FEFF 		bl	hal_timer_clock_source_config
+ 544:../src/gd32f3x0_hal_init.c ****     timer1_output_compare_parameter.compare_mode = TIMER_OC_MODE_TIMING;
+ 1132              		.loc 1 544 50
+ 1133 00a6 0023     		movs	r3, #0
+ 1134 00a8 3B71     		strb	r3, [r7, #4]
+ 545:../src/gd32f3x0_hal_init.c ****     timer1_output_compare_parameter.oc_pulse_value = 0;
+ 1135              		.loc 1 545 52
+ 1136 00aa 0023     		movs	r3, #0
+ 1137 00ac BB60     		str	r3, [r7, #8]
+ 546:../src/gd32f3x0_hal_init.c ****     timer1_output_compare_parameter.oc_polarity = TIMER_OC_POLARITY_HIGH;
+ 1138              		.loc 1 546 49
+ 1139 00ae 0023     		movs	r3, #0
+ 1140 00b0 BB81     		strh	r3, [r7, #12]	@ movhi
+ 547:../src/gd32f3x0_hal_init.c ****     timer1_output_compare_parameter.oc_shadow = TIMER_OC_SHADOW_DISABLE;
+ 1141              		.loc 1 547 47
+ 1142 00b2 0023     		movs	r3, #0
+ 1143 00b4 BB82     		strh	r3, [r7, #20]	@ movhi
+ 548:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_config(&timer1_info, TIMER_CH_3, &timer1_output_compare_parameter);
+ 1144              		.loc 1 548 5
+ 1145 00b6 3B1D     		adds	r3, r7, #4
+ 1146 00b8 1A46     		mov	r2, r3
+ 1147 00ba 0321     		movs	r1, #3
+ 1148 00bc 0448     		ldr	r0, .L35+4
+ 1149 00be FFF7FEFF 		bl	hal_timer_output_compare_config
+ 549:../src/gd32f3x0_hal_init.c **** 
+ 550:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_init local 1] begin */
+ 551:../src/gd32f3x0_hal_init.c **** 
+ 552:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_init local 1] end */
+ 553:../src/gd32f3x0_hal_init.c **** }
+ 1150              		.loc 1 553 1
+ 1151 00c2 00BF     		nop
+ 1152 00c4 5837     		adds	r7, r7, #88
+ 1153              		.cfi_def_cfa_offset 8
+ 1154 00c6 BD46     		mov	sp, r7
+ 1155              		.cfi_def_cfa_register 13
+ 1156              		@ sp needed
+ 1157 00c8 80BD     		pop	{r7, pc}
+ 1158              	.L36:
+ 1159 00ca 00BF     		.align	2
+ 1160              	.L35:
+ 1161 00cc 00040048 		.word	1207960576
+ 1162 00d0 00000000 		.word	timer1_info
+ 1163              		.cfi_endproc
+ 1164              	.LFE129:
+ 1166              		.section	.text.msd_timer1_deinit,"ax",%progbits
+ 1167              		.align	1
+ 1168              		.global	msd_timer1_deinit
+ 1169              		.syntax unified
+ 1170              		.thumb
+ 1171              		.thumb_func
+ 1172              		.fpu softvfp
+ 1174              	msd_timer1_deinit:
+ 1175              	.LFB130:
+ 554:../src/gd32f3x0_hal_init.c **** 
+ 555:../src/gd32f3x0_hal_init.c **** /*!
+ 556:../src/gd32f3x0_hal_init.c ****     \brief      TIMER1 deinitialization function
+ 557:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 558:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 559:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 560:../src/gd32f3x0_hal_init.c **** */
+ 561:../src/gd32f3x0_hal_init.c **** void msd_timer1_deinit(void)
+ 562:../src/gd32f3x0_hal_init.c **** {
+ 1176              		.loc 1 562 1
+ 1177              		.cfi_startproc
+ 1178              		@ args = 0, pretend = 0, frame = 0
+ 1179              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1180 0000 80B5     		push	{r7, lr}
+ 1181              		.cfi_def_cfa_offset 8
+ 1182              		.cfi_offset 7, -8
+ 1183              		.cfi_offset 14, -4
+ 1184 0002 00AF     		add	r7, sp, #0
+ 1185              		.cfi_def_cfa_register 7
+ 563:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_deinit local 0] begin */
+ 564:../src/gd32f3x0_hal_init.c **** 
+ 565:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_deinit local 0] end */
+ 566:../src/gd32f3x0_hal_init.c **** 
+ 567:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_TIMER1);
+ 1186              		.loc 1 567 5
+ 1187 0004 4FF4E060 		mov	r0, #1792
+ 1188 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 568:../src/gd32f3x0_hal_init.c **** 
+ 569:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_11);
+ 1189              		.loc 1 569 5
+ 1190 000c 4FF40061 		mov	r1, #2048
+ 1191 0010 0348     		ldr	r0, .L38
+ 1192 0012 FFF7FEFF 		bl	hal_gpio_deinit
+ 570:../src/gd32f3x0_hal_init.c **** 
+ 571:../src/gd32f3x0_hal_init.c ****     hal_timer_deinit(&timer1_info);
+ 1193              		.loc 1 571 5
+ 1194 0016 0348     		ldr	r0, .L38+4
+ 1195 0018 FFF7FEFF 		bl	hal_timer_deinit
+ 572:../src/gd32f3x0_hal_init.c **** 
+ 573:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_deinit local 1] begin */
+ 574:../src/gd32f3x0_hal_init.c **** 
+ 575:../src/gd32f3x0_hal_init.c ****     /* user code [timer1_deinit local 1] end */
+ 576:../src/gd32f3x0_hal_init.c **** }
+ 1196              		.loc 1 576 1
+ 1197 001c 00BF     		nop
+ 1198 001e 80BD     		pop	{r7, pc}
+ 1199              	.L39:
+ 1200              		.align	2
+ 1201              	.L38:
+ 1202 0020 00040048 		.word	1207960576
+ 1203 0024 00000000 		.word	timer1_info
+ 1204              		.cfi_endproc
+ 1205              	.LFE130:
+ 1207              		.section	.text.msd_timer2_init,"ax",%progbits
+ 1208              		.align	1
+ 1209              		.global	msd_timer2_init
+ 1210              		.syntax unified
+ 1211              		.thumb
+ 1212              		.thumb_func
+ 1213              		.fpu softvfp
+ 1215              	msd_timer2_init:
+ 1216              	.LFB131:
+ 577:../src/gd32f3x0_hal_init.c **** 
+ 578:../src/gd32f3x0_hal_init.c **** /*!
+ 579:../src/gd32f3x0_hal_init.c ****     \brief      TIMER2 initialization function
+ 580:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 581:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 582:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 583:../src/gd32f3x0_hal_init.c **** */
+ 584:../src/gd32f3x0_hal_init.c **** void msd_timer2_init(void)
+ 585:../src/gd32f3x0_hal_init.c **** {
+ 1217              		.loc 1 585 1
+ 1218              		.cfi_startproc
+ 1219              		@ args = 0, pretend = 0, frame = 88
+ 1220              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1221 0000 80B5     		push	{r7, lr}
+ 1222              		.cfi_def_cfa_offset 8
+ 1223              		.cfi_offset 7, -8
+ 1224              		.cfi_offset 14, -4
+ 1225 0002 96B0     		sub	sp, sp, #88
+ 1226              		.cfi_def_cfa_offset 96
+ 1227 0004 00AF     		add	r7, sp, #0
+ 1228              		.cfi_def_cfa_register 7
+ 586:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_init local 0] begin */
+ 587:../src/gd32f3x0_hal_init.c **** 
+ 588:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_init local 0] end */
+ 589:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 590:../src/gd32f3x0_hal_init.c **** 
+ 591:../src/gd32f3x0_hal_init.c ****     hal_timer_init_struct timer2_init_parameter;
+ 592:../src/gd32f3x0_hal_init.c ****     hal_timer_clock_source_struct timer2_clock_source_parameter;
+ 593:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_struct timer2_output_compare_parameter;
+ 594:../src/gd32f3x0_hal_init.c **** 
+ 595:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_TIMER2);
+ 1229              		.loc 1 595 5
+ 1230 0006 40F20170 		movw	r0, #1793
+ 1231 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 596:../src/gd32f3x0_hal_init.c **** 
+ 597:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 1232              		.loc 1 597 5
+ 1233 000e 07F14803 		add	r3, r7, #72
+ 1234 0012 1846     		mov	r0, r3
+ 1235 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 598:../src/gd32f3x0_hal_init.c **** 
+ 599:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1236              		.loc 1 599 30
+ 1237 0018 0223     		movs	r3, #2
+ 1238 001a BB64     		str	r3, [r7, #72]
+ 600:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1239              		.loc 1 600 30
+ 1240 001c 0023     		movs	r3, #0
+ 1241 001e FB64     		str	r3, [r7, #76]
+ 601:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1242              		.loc 1 601 32
+ 1243 0020 0323     		movs	r3, #3
+ 1244 0022 3B65     		str	r3, [r7, #80]
+ 602:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1245              		.loc 1 602 28
+ 1246 0024 0123     		movs	r3, #1
+ 1247 0026 7B65     		str	r3, [r7, #84]
+ 603:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_6, &gpio_init_parameter);
+ 1248              		.loc 1 603 5
+ 1249 0028 07F14803 		add	r3, r7, #72
+ 1250 002c 1A46     		mov	r2, r3
+ 1251 002e 4021     		movs	r1, #64
+ 1252 0030 4FF09040 		mov	r0, #1207959552
+ 1253 0034 FFF7FEFF 		bl	hal_gpio_init
+ 604:../src/gd32f3x0_hal_init.c **** 
+ 605:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1254              		.loc 1 605 30
+ 1255 0038 0223     		movs	r3, #2
+ 1256 003a BB64     		str	r3, [r7, #72]
+ 606:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1257              		.loc 1 606 30
+ 1258 003c 0023     		movs	r3, #0
+ 1259 003e FB64     		str	r3, [r7, #76]
+ 607:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1260              		.loc 1 607 32
+ 1261 0040 0323     		movs	r3, #3
+ 1262 0042 3B65     		str	r3, [r7, #80]
+ 608:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1263              		.loc 1 608 28
+ 1264 0044 0123     		movs	r3, #1
+ 1265 0046 7B65     		str	r3, [r7, #84]
+ 609:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_7, &gpio_init_parameter);
+ 1266              		.loc 1 609 5
+ 1267 0048 07F14803 		add	r3, r7, #72
+ 1268 004c 1A46     		mov	r2, r3
+ 1269 004e 8021     		movs	r1, #128
+ 1270 0050 4FF09040 		mov	r0, #1207959552
+ 1271 0054 FFF7FEFF 		bl	hal_gpio_init
+ 610:../src/gd32f3x0_hal_init.c **** 
+ 611:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1272              		.loc 1 611 30
+ 1273 0058 0223     		movs	r3, #2
+ 1274 005a BB64     		str	r3, [r7, #72]
+ 612:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1275              		.loc 1 612 30
+ 1276 005c 0023     		movs	r3, #0
+ 1277 005e FB64     		str	r3, [r7, #76]
+ 613:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1278              		.loc 1 613 32
+ 1279 0060 0323     		movs	r3, #3
+ 1280 0062 3B65     		str	r3, [r7, #80]
+ 614:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1281              		.loc 1 614 28
+ 1282 0064 0123     		movs	r3, #1
+ 1283 0066 7B65     		str	r3, [r7, #84]
+ 615:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_1, &gpio_init_parameter);
+ 1284              		.loc 1 615 5
+ 1285 0068 07F14803 		add	r3, r7, #72
+ 1286 006c 1A46     		mov	r2, r3
+ 1287 006e 0221     		movs	r1, #2
+ 1288 0070 4148     		ldr	r0, .L41
+ 1289 0072 FFF7FEFF 		bl	hal_gpio_init
+ 616:../src/gd32f3x0_hal_init.c **** 
+ 617:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1290              		.loc 1 617 30
+ 1291 0076 0223     		movs	r3, #2
+ 1292 0078 BB64     		str	r3, [r7, #72]
+ 618:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1293              		.loc 1 618 30
+ 1294 007a 0023     		movs	r3, #0
+ 1295 007c FB64     		str	r3, [r7, #76]
+ 619:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1296              		.loc 1 619 32
+ 1297 007e 0323     		movs	r3, #3
+ 1298 0080 3B65     		str	r3, [r7, #80]
+ 620:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1299              		.loc 1 620 28
+ 1300 0082 0123     		movs	r3, #1
+ 1301 0084 7B65     		str	r3, [r7, #84]
+ 621:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOB, GPIO_PIN_0, &gpio_init_parameter);
+ 1302              		.loc 1 621 5
+ 1303 0086 07F14803 		add	r3, r7, #72
+ 1304 008a 1A46     		mov	r2, r3
+ 1305 008c 0121     		movs	r1, #1
+ 1306 008e 3A48     		ldr	r0, .L41
+ 1307 0090 FFF7FEFF 		bl	hal_gpio_init
+ 622:../src/gd32f3x0_hal_init.c **** 
+ 623:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_INIT_STRUCT, &timer2_init_parameter);
+ 1308              		.loc 1 623 5
+ 1309 0094 07F12C03 		add	r3, r7, #44
+ 1310 0098 1946     		mov	r1, r3
+ 1311 009a 0020     		movs	r0, #0
+ 1312 009c FFF7FEFF 		bl	hal_timer_struct_init
+ 624:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_DEV_STRUCT, &timer2_info);
+ 1313              		.loc 1 624 5
+ 1314 00a0 3649     		ldr	r1, .L41+4
+ 1315 00a2 0E20     		movs	r0, #14
+ 1316 00a4 FFF7FEFF 		bl	hal_timer_struct_init
+ 625:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_CLOCK_SOURCE_STRUCT, &timer2_clock_source_parameter);
+ 1317              		.loc 1 625 5
+ 1318 00a8 07F11C03 		add	r3, r7, #28
+ 1319 00ac 1946     		mov	r1, r3
+ 1320 00ae 0520     		movs	r0, #5
+ 1321 00b0 FFF7FEFF 		bl	hal_timer_struct_init
+ 626:../src/gd32f3x0_hal_init.c ****     hal_timer_struct_init(HAL_TIMER_OUTPUT_COMPARE_STRUCT, &timer2_output_compare_parameter);
+ 1322              		.loc 1 626 5
+ 1323 00b4 3B1D     		adds	r3, r7, #4
+ 1324 00b6 1946     		mov	r1, r3
+ 1325 00b8 0220     		movs	r0, #2
+ 1326 00ba FFF7FEFF 		bl	hal_timer_struct_init
+ 627:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.prescaler = 0;
+ 1327              		.loc 1 627 37
+ 1328 00be 0023     		movs	r3, #0
+ 1329 00c0 BB85     		strh	r3, [r7, #44]	@ movhi
+ 628:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.alignedmode = TIMER_COUNTER_EDGE;
+ 1330              		.loc 1 628 39
+ 1331 00c2 0023     		movs	r3, #0
+ 1332 00c4 FB85     		strh	r3, [r7, #46]	@ movhi
+ 629:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.counter_direction = TIMER_COUNTER_UP;
+ 1333              		.loc 1 629 45
+ 1334 00c6 0023     		movs	r3, #0
+ 1335 00c8 3B86     		strh	r3, [r7, #48]	@ movhi
+ 630:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.period = 65535;
+ 1336              		.loc 1 630 34
+ 1337 00ca 4FF6FF73 		movw	r3, #65535
+ 1338 00ce 7B63     		str	r3, [r7, #52]
+ 631:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.clock_division = TIMER_CKDIV_DIV1;
+ 1339              		.loc 1 631 42
+ 1340 00d0 0023     		movs	r3, #0
+ 1341 00d2 3B87     		strh	r3, [r7, #56]	@ movhi
+ 632:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.autoreload_shadow = TIMER_CARL_SHADOW_DISABLE;
+ 1342              		.loc 1 632 45
+ 1343 00d4 0023     		movs	r3, #0
+ 1344 00d6 FB63     		str	r3, [r7, #60]
+ 633:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.master_slave_mode = DISABLE;
+ 1345              		.loc 1 633 45
+ 1346 00d8 0023     		movs	r3, #0
+ 1347 00da 3B64     		str	r3, [r7, #64]
+ 634:../src/gd32f3x0_hal_init.c ****     timer2_init_parameter.trgo_selection = TIMER_TRI_OUT_SRC_RESET;
+ 1348              		.loc 1 634 42
+ 1349 00dc 0023     		movs	r3, #0
+ 1350 00de 87F84430 		strb	r3, [r7, #68]
+ 635:../src/gd32f3x0_hal_init.c ****     hal_timer_init(&timer2_info, TIMER2, &timer2_init_parameter);
+ 1351              		.loc 1 635 5
+ 1352 00e2 07F12C03 		add	r3, r7, #44
+ 1353 00e6 1A46     		mov	r2, r3
+ 1354 00e8 2549     		ldr	r1, .L41+8
+ 1355 00ea 2448     		ldr	r0, .L41+4
+ 1356 00ec FFF7FEFF 		bl	hal_timer_init
+ 636:../src/gd32f3x0_hal_init.c ****     timer2_clock_source_parameter.clock_source = TIMER_CLOCK_SOURCE_CK_TIMER;
+ 1357              		.loc 1 636 48
+ 1358 00f0 0123     		movs	r3, #1
+ 1359 00f2 BB83     		strh	r3, [r7, #28]	@ movhi
+ 637:../src/gd32f3x0_hal_init.c ****     hal_timer_clock_source_config(&timer2_info, &timer2_clock_source_parameter);
+ 1360              		.loc 1 637 5
+ 1361 00f4 07F11C03 		add	r3, r7, #28
+ 1362 00f8 1946     		mov	r1, r3
+ 1363 00fa 2048     		ldr	r0, .L41+4
+ 1364 00fc FFF7FEFF 		bl	hal_timer_clock_source_config
+ 638:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.compare_mode = TIMER_OC_MODE_TIMING;
+ 1365              		.loc 1 638 50
+ 1366 0100 0023     		movs	r3, #0
+ 1367 0102 3B71     		strb	r3, [r7, #4]
+ 639:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_pulse_value = 0;
+ 1368              		.loc 1 639 52
+ 1369 0104 0023     		movs	r3, #0
+ 1370 0106 BB60     		str	r3, [r7, #8]
+ 640:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_polarity = TIMER_OC_POLARITY_HIGH;
+ 1371              		.loc 1 640 49
+ 1372 0108 0023     		movs	r3, #0
+ 1373 010a BB81     		strh	r3, [r7, #12]	@ movhi
+ 641:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_shadow = TIMER_OC_SHADOW_DISABLE;
+ 1374              		.loc 1 641 47
+ 1375 010c 0023     		movs	r3, #0
+ 1376 010e BB82     		strh	r3, [r7, #20]	@ movhi
+ 642:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_config(&timer2_info, TIMER_CH_0, &timer2_output_compare_parameter);
+ 1377              		.loc 1 642 5
+ 1378 0110 3B1D     		adds	r3, r7, #4
+ 1379 0112 1A46     		mov	r2, r3
+ 1380 0114 0021     		movs	r1, #0
+ 1381 0116 1948     		ldr	r0, .L41+4
+ 1382 0118 FFF7FEFF 		bl	hal_timer_output_compare_config
+ 643:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.compare_mode = TIMER_OC_MODE_TIMING;
+ 1383              		.loc 1 643 50
+ 1384 011c 0023     		movs	r3, #0
+ 1385 011e 3B71     		strb	r3, [r7, #4]
+ 644:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_pulse_value = 0;
+ 1386              		.loc 1 644 52
+ 1387 0120 0023     		movs	r3, #0
+ 1388 0122 BB60     		str	r3, [r7, #8]
+ 645:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_polarity = TIMER_OC_POLARITY_HIGH;
+ 1389              		.loc 1 645 49
+ 1390 0124 0023     		movs	r3, #0
+ 1391 0126 BB81     		strh	r3, [r7, #12]	@ movhi
+ 646:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_shadow = TIMER_OC_SHADOW_DISABLE;
+ 1392              		.loc 1 646 47
+ 1393 0128 0023     		movs	r3, #0
+ 1394 012a BB82     		strh	r3, [r7, #20]	@ movhi
+ 647:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_config(&timer2_info, TIMER_CH_1, &timer2_output_compare_parameter);
+ 1395              		.loc 1 647 5
+ 1396 012c 3B1D     		adds	r3, r7, #4
+ 1397 012e 1A46     		mov	r2, r3
+ 1398 0130 0121     		movs	r1, #1
+ 1399 0132 1248     		ldr	r0, .L41+4
+ 1400 0134 FFF7FEFF 		bl	hal_timer_output_compare_config
+ 648:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.compare_mode = TIMER_OC_MODE_TIMING;
+ 1401              		.loc 1 648 50
+ 1402 0138 0023     		movs	r3, #0
+ 1403 013a 3B71     		strb	r3, [r7, #4]
+ 649:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_pulse_value = 0;
+ 1404              		.loc 1 649 52
+ 1405 013c 0023     		movs	r3, #0
+ 1406 013e BB60     		str	r3, [r7, #8]
+ 650:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_polarity = TIMER_OC_POLARITY_HIGH;
+ 1407              		.loc 1 650 49
+ 1408 0140 0023     		movs	r3, #0
+ 1409 0142 BB81     		strh	r3, [r7, #12]	@ movhi
+ 651:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_shadow = TIMER_OC_SHADOW_DISABLE;
+ 1410              		.loc 1 651 47
+ 1411 0144 0023     		movs	r3, #0
+ 1412 0146 BB82     		strh	r3, [r7, #20]	@ movhi
+ 652:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_config(&timer2_info, TIMER_CH_2, &timer2_output_compare_parameter);
+ 1413              		.loc 1 652 5
+ 1414 0148 3B1D     		adds	r3, r7, #4
+ 1415 014a 1A46     		mov	r2, r3
+ 1416 014c 0221     		movs	r1, #2
+ 1417 014e 0B48     		ldr	r0, .L41+4
+ 1418 0150 FFF7FEFF 		bl	hal_timer_output_compare_config
+ 653:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.compare_mode = TIMER_OC_MODE_TIMING;
+ 1419              		.loc 1 653 50
+ 1420 0154 0023     		movs	r3, #0
+ 1421 0156 3B71     		strb	r3, [r7, #4]
+ 654:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_pulse_value = 0;
+ 1422              		.loc 1 654 52
+ 1423 0158 0023     		movs	r3, #0
+ 1424 015a BB60     		str	r3, [r7, #8]
+ 655:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_polarity = TIMER_OC_POLARITY_HIGH;
+ 1425              		.loc 1 655 49
+ 1426 015c 0023     		movs	r3, #0
+ 1427 015e BB81     		strh	r3, [r7, #12]	@ movhi
+ 656:../src/gd32f3x0_hal_init.c ****     timer2_output_compare_parameter.oc_shadow = TIMER_OC_SHADOW_DISABLE;
+ 1428              		.loc 1 656 47
+ 1429 0160 0023     		movs	r3, #0
+ 1430 0162 BB82     		strh	r3, [r7, #20]	@ movhi
+ 657:../src/gd32f3x0_hal_init.c ****     hal_timer_output_compare_config(&timer2_info, TIMER_CH_3, &timer2_output_compare_parameter);
+ 1431              		.loc 1 657 5
+ 1432 0164 3B1D     		adds	r3, r7, #4
+ 1433 0166 1A46     		mov	r2, r3
+ 1434 0168 0321     		movs	r1, #3
+ 1435 016a 0448     		ldr	r0, .L41+4
+ 1436 016c FFF7FEFF 		bl	hal_timer_output_compare_config
+ 658:../src/gd32f3x0_hal_init.c **** 
+ 659:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_init local 1] begin */
+ 660:../src/gd32f3x0_hal_init.c **** 
+ 661:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_init local 1] end */
+ 662:../src/gd32f3x0_hal_init.c **** }
+ 1437              		.loc 1 662 1
+ 1438 0170 00BF     		nop
+ 1439 0172 5837     		adds	r7, r7, #88
+ 1440              		.cfi_def_cfa_offset 8
+ 1441 0174 BD46     		mov	sp, r7
+ 1442              		.cfi_def_cfa_register 13
+ 1443              		@ sp needed
+ 1444 0176 80BD     		pop	{r7, pc}
+ 1445              	.L42:
+ 1446              		.align	2
+ 1447              	.L41:
+ 1448 0178 00040048 		.word	1207960576
+ 1449 017c 00000000 		.word	timer2_info
+ 1450 0180 00040040 		.word	1073742848
+ 1451              		.cfi_endproc
+ 1452              	.LFE131:
+ 1454              		.section	.text.msd_timer2_deinit,"ax",%progbits
+ 1455              		.align	1
+ 1456              		.global	msd_timer2_deinit
+ 1457              		.syntax unified
+ 1458              		.thumb
+ 1459              		.thumb_func
+ 1460              		.fpu softvfp
+ 1462              	msd_timer2_deinit:
+ 1463              	.LFB132:
+ 663:../src/gd32f3x0_hal_init.c **** 
+ 664:../src/gd32f3x0_hal_init.c **** /*!
+ 665:../src/gd32f3x0_hal_init.c ****     \brief      TIMER2 deinitialization function
+ 666:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 667:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 668:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 669:../src/gd32f3x0_hal_init.c **** */
+ 670:../src/gd32f3x0_hal_init.c **** void msd_timer2_deinit(void)
+ 671:../src/gd32f3x0_hal_init.c **** {
+ 1464              		.loc 1 671 1
+ 1465              		.cfi_startproc
+ 1466              		@ args = 0, pretend = 0, frame = 0
+ 1467              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1468 0000 80B5     		push	{r7, lr}
+ 1469              		.cfi_def_cfa_offset 8
+ 1470              		.cfi_offset 7, -8
+ 1471              		.cfi_offset 14, -4
+ 1472 0002 00AF     		add	r7, sp, #0
+ 1473              		.cfi_def_cfa_register 7
+ 672:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_deinit local 0] begin */
+ 673:../src/gd32f3x0_hal_init.c **** 
+ 674:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_deinit local 0] end */
+ 675:../src/gd32f3x0_hal_init.c **** 
+ 676:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_TIMER2);
+ 1474              		.loc 1 676 5
+ 1475 0004 40F20170 		movw	r0, #1793
+ 1476 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 677:../src/gd32f3x0_hal_init.c **** 
+ 678:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_6);
+ 1477              		.loc 1 678 5
+ 1478 000c 4021     		movs	r1, #64
+ 1479 000e 4FF09040 		mov	r0, #1207959552
+ 1480 0012 FFF7FEFF 		bl	hal_gpio_deinit
+ 679:../src/gd32f3x0_hal_init.c **** 
+ 680:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_7);
+ 1481              		.loc 1 680 5
+ 1482 0016 8021     		movs	r1, #128
+ 1483 0018 4FF09040 		mov	r0, #1207959552
+ 1484 001c FFF7FEFF 		bl	hal_gpio_deinit
+ 681:../src/gd32f3x0_hal_init.c **** 
+ 682:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_1);
+ 1485              		.loc 1 682 5
+ 1486 0020 0221     		movs	r1, #2
+ 1487 0022 0648     		ldr	r0, .L44
+ 1488 0024 FFF7FEFF 		bl	hal_gpio_deinit
+ 683:../src/gd32f3x0_hal_init.c **** 
+ 684:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOB, GPIO_PIN_0);
+ 1489              		.loc 1 684 5
+ 1490 0028 0121     		movs	r1, #1
+ 1491 002a 0448     		ldr	r0, .L44
+ 1492 002c FFF7FEFF 		bl	hal_gpio_deinit
+ 685:../src/gd32f3x0_hal_init.c **** 
+ 686:../src/gd32f3x0_hal_init.c ****     hal_timer_deinit(&timer2_info);
+ 1493              		.loc 1 686 5
+ 1494 0030 0348     		ldr	r0, .L44+4
+ 1495 0032 FFF7FEFF 		bl	hal_timer_deinit
+ 687:../src/gd32f3x0_hal_init.c **** 
+ 688:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_deinit local 1] begin */
+ 689:../src/gd32f3x0_hal_init.c **** 
+ 690:../src/gd32f3x0_hal_init.c ****     /* user code [timer2_deinit local 1] end */
+ 691:../src/gd32f3x0_hal_init.c **** }
+ 1496              		.loc 1 691 1
+ 1497 0036 00BF     		nop
+ 1498 0038 80BD     		pop	{r7, pc}
+ 1499              	.L45:
+ 1500 003a 00BF     		.align	2
+ 1501              	.L44:
+ 1502 003c 00040048 		.word	1207960576
+ 1503 0040 00000000 		.word	timer2_info
+ 1504              		.cfi_endproc
+ 1505              	.LFE132:
+ 1507              		.section	.text.msd_usart1_init,"ax",%progbits
+ 1508              		.align	1
+ 1509              		.global	msd_usart1_init
+ 1510              		.syntax unified
+ 1511              		.thumb
+ 1512              		.thumb_func
+ 1513              		.fpu softvfp
+ 1515              	msd_usart1_init:
+ 1516              	.LFB133:
+ 692:../src/gd32f3x0_hal_init.c **** 
+ 693:../src/gd32f3x0_hal_init.c **** /*!
+ 694:../src/gd32f3x0_hal_init.c ****     \brief      USART1 initialization function
+ 695:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 696:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 697:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 698:../src/gd32f3x0_hal_init.c **** */
+ 699:../src/gd32f3x0_hal_init.c **** void msd_usart1_init(void)
+ 700:../src/gd32f3x0_hal_init.c **** {
+ 1517              		.loc 1 700 1
+ 1518              		.cfi_startproc
+ 1519              		@ args = 0, pretend = 0, frame = 56
+ 1520              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1521 0000 80B5     		push	{r7, lr}
+ 1522              		.cfi_def_cfa_offset 8
+ 1523              		.cfi_offset 7, -8
+ 1524              		.cfi_offset 14, -4
+ 1525 0002 8EB0     		sub	sp, sp, #56
+ 1526              		.cfi_def_cfa_offset 64
+ 1527 0004 00AF     		add	r7, sp, #0
+ 1528              		.cfi_def_cfa_register 7
+ 701:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_init local 0] begin */
+ 702:../src/gd32f3x0_hal_init.c **** 
+ 703:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_init local 0] end */
+ 704:../src/gd32f3x0_hal_init.c ****     hal_gpio_init_struct gpio_init_parameter;
+ 705:../src/gd32f3x0_hal_init.c **** 
+ 706:../src/gd32f3x0_hal_init.c ****     hal_usrt_init_struct usrt1_init_parameter;
+ 707:../src/gd32f3x0_hal_init.c **** 
+ 708:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_enable(RCU_USART1);
+ 1529              		.loc 1 708 5
+ 1530 0006 40F21170 		movw	r0, #1809
+ 1531 000a FFF7FEFF 		bl	hal_rcu_periph_clk_enable
+ 709:../src/gd32f3x0_hal_init.c **** 
+ 710:../src/gd32f3x0_hal_init.c ****     hal_gpio_struct_init(&gpio_init_parameter);
+ 1532              		.loc 1 710 5
+ 1533 000e 07F12803 		add	r3, r7, #40
+ 1534 0012 1846     		mov	r0, r3
+ 1535 0014 FFF7FEFF 		bl	hal_gpio_struct_init
+ 711:../src/gd32f3x0_hal_init.c **** 
+ 712:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1536              		.loc 1 712 30
+ 1537 0018 0223     		movs	r3, #2
+ 1538 001a BB62     		str	r3, [r7, #40]
+ 713:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1539              		.loc 1 713 30
+ 1540 001c 0023     		movs	r3, #0
+ 1541 001e FB62     		str	r3, [r7, #44]
+ 714:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1542              		.loc 1 714 32
+ 1543 0020 0323     		movs	r3, #3
+ 1544 0022 3B63     		str	r3, [r7, #48]
+ 715:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1545              		.loc 1 715 28
+ 1546 0024 0123     		movs	r3, #1
+ 1547 0026 7B63     		str	r3, [r7, #52]
+ 716:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_2, &gpio_init_parameter);
+ 1548              		.loc 1 716 5
+ 1549 0028 07F12803 		add	r3, r7, #40
+ 1550 002c 1A46     		mov	r2, r3
+ 1551 002e 0421     		movs	r1, #4
+ 1552 0030 4FF09040 		mov	r0, #1207959552
+ 1553 0034 FFF7FEFF 		bl	hal_gpio_init
+ 717:../src/gd32f3x0_hal_init.c **** 
+ 718:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1554              		.loc 1 718 30
+ 1555 0038 0223     		movs	r3, #2
+ 1556 003a BB62     		str	r3, [r7, #40]
+ 719:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1557              		.loc 1 719 30
+ 1558 003c 0023     		movs	r3, #0
+ 1559 003e FB62     		str	r3, [r7, #44]
+ 720:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1560              		.loc 1 720 32
+ 1561 0040 0323     		movs	r3, #3
+ 1562 0042 3B63     		str	r3, [r7, #48]
+ 721:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1563              		.loc 1 721 28
+ 1564 0044 0123     		movs	r3, #1
+ 1565 0046 7B63     		str	r3, [r7, #52]
+ 722:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_4, &gpio_init_parameter);
+ 1566              		.loc 1 722 5
+ 1567 0048 07F12803 		add	r3, r7, #40
+ 1568 004c 1A46     		mov	r2, r3
+ 1569 004e 1021     		movs	r1, #16
+ 1570 0050 4FF09040 		mov	r0, #1207959552
+ 1571 0054 FFF7FEFF 		bl	hal_gpio_init
+ 723:../src/gd32f3x0_hal_init.c **** 
+ 724:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+ 1572              		.loc 1 724 30
+ 1573 0058 0223     		movs	r3, #2
+ 1574 005a BB62     		str	r3, [r7, #40]
+ 725:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.pull = GPIO_PULL_NONE;
+ 1575              		.loc 1 725 30
+ 1576 005c 0023     		movs	r3, #0
+ 1577 005e FB62     		str	r3, [r7, #44]
+ 726:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+ 1578              		.loc 1 726 32
+ 1579 0060 0323     		movs	r3, #3
+ 1580 0062 3B63     		str	r3, [r7, #48]
+ 727:../src/gd32f3x0_hal_init.c ****     gpio_init_parameter.af = GPIO_AF_1;
+ 1581              		.loc 1 727 28
+ 1582 0064 0123     		movs	r3, #1
+ 1583 0066 7B63     		str	r3, [r7, #52]
+ 728:../src/gd32f3x0_hal_init.c ****     hal_gpio_init(GPIOA, GPIO_PIN_3, &gpio_init_parameter);
+ 1584              		.loc 1 728 5
+ 1585 0068 07F12803 		add	r3, r7, #40
+ 1586 006c 1A46     		mov	r2, r3
+ 1587 006e 0821     		movs	r1, #8
+ 1588 0070 4FF09040 		mov	r0, #1207959552
+ 1589 0074 FFF7FEFF 		bl	hal_gpio_init
+ 729:../src/gd32f3x0_hal_init.c **** 
+ 730:../src/gd32f3x0_hal_init.c ****     hal_usrt_struct_init(HAL_USRT_INIT_STRUCT, &usrt1_init_parameter);
+ 1590              		.loc 1 730 5
+ 1591 0078 3B1D     		adds	r3, r7, #4
+ 1592 007a 1946     		mov	r1, r3
+ 1593 007c 0020     		movs	r0, #0
+ 1594 007e FFF7FEFF 		bl	hal_usrt_struct_init
+ 731:../src/gd32f3x0_hal_init.c ****     hal_usrt_struct_init(HAL_USRT_DEV_STRUCT, &usrt1_info);
+ 1595              		.loc 1 731 5
+ 1596 0082 1049     		ldr	r1, .L47
+ 1597 0084 0120     		movs	r0, #1
+ 1598 0086 FFF7FEFF 		bl	hal_usrt_struct_init
+ 732:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.baudrate = 115200;
+ 1599              		.loc 1 732 35
+ 1600 008a 4FF4E133 		mov	r3, #115200
+ 1601 008e 7B60     		str	r3, [r7, #4]
+ 733:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.parity = USRT_PARITY_NONE;
+ 1602              		.loc 1 733 33
+ 1603 0090 0023     		movs	r3, #0
+ 1604 0092 BB60     		str	r3, [r7, #8]
+ 734:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.word_length = USRT_WORD_LENGTH_8BIT;
+ 1605              		.loc 1 734 38
+ 1606 0094 0023     		movs	r3, #0
+ 1607 0096 FB60     		str	r3, [r7, #12]
+ 735:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.stop_bit = USRT_STOP_BIT_1;
+ 1608              		.loc 1 735 35
+ 1609 0098 0023     		movs	r3, #0
+ 1610 009a 3B61     		str	r3, [r7, #16]
+ 736:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.direction = USRT_DIRECTION_RX_TX;
+ 1611              		.loc 1 736 36
+ 1612 009c 0C23     		movs	r3, #12
+ 1613 009e 7B61     		str	r3, [r7, #20]
+ 737:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.rx_fifo_en = DISABLE;
+ 1614              		.loc 1 737 37
+ 1615 00a0 0023     		movs	r3, #0
+ 1616 00a2 3B76     		strb	r3, [r7, #24]
+ 738:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.clock_polarity = USRT_CLOCK_POLARITY_LOW;
+ 1617              		.loc 1 738 41
+ 1618 00a4 0023     		movs	r3, #0
+ 1619 00a6 FB61     		str	r3, [r7, #28]
+ 739:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.clock_phase = USRT_CLOCK_PHASE_1CK;
+ 1620              		.loc 1 739 38
+ 1621 00a8 0023     		movs	r3, #0
+ 1622 00aa 3B62     		str	r3, [r7, #32]
+ 740:../src/gd32f3x0_hal_init.c ****     usrt1_init_parameter.clock_length_lastbit = USRT_LAST_BIT_NOT_OUTPUT;
+ 1623              		.loc 1 740 47
+ 1624 00ac 0023     		movs	r3, #0
+ 1625 00ae 7B62     		str	r3, [r7, #36]
+ 741:../src/gd32f3x0_hal_init.c ****     hal_usrt_init(&usrt1_info, USART1, &usrt1_init_parameter);
+ 1626              		.loc 1 741 5
+ 1627 00b0 3B1D     		adds	r3, r7, #4
+ 1628 00b2 1A46     		mov	r2, r3
+ 1629 00b4 0449     		ldr	r1, .L47+4
+ 1630 00b6 0348     		ldr	r0, .L47
+ 1631 00b8 FFF7FEFF 		bl	hal_usrt_init
+ 742:../src/gd32f3x0_hal_init.c **** 
+ 743:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_init local 1] begin */
+ 744:../src/gd32f3x0_hal_init.c **** 
+ 745:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_init local 1] end */
+ 746:../src/gd32f3x0_hal_init.c **** }
+ 1632              		.loc 1 746 1
+ 1633 00bc 00BF     		nop
+ 1634 00be 3837     		adds	r7, r7, #56
+ 1635              		.cfi_def_cfa_offset 8
+ 1636 00c0 BD46     		mov	sp, r7
+ 1637              		.cfi_def_cfa_register 13
+ 1638              		@ sp needed
+ 1639 00c2 80BD     		pop	{r7, pc}
+ 1640              	.L48:
+ 1641              		.align	2
+ 1642              	.L47:
+ 1643 00c4 00000000 		.word	usrt1_info
+ 1644 00c8 00440040 		.word	1073759232
+ 1645              		.cfi_endproc
+ 1646              	.LFE133:
+ 1648              		.section	.text.msd_usart1_deinit,"ax",%progbits
+ 1649              		.align	1
+ 1650              		.global	msd_usart1_deinit
+ 1651              		.syntax unified
+ 1652              		.thumb
+ 1653              		.thumb_func
+ 1654              		.fpu softvfp
+ 1656              	msd_usart1_deinit:
+ 1657              	.LFB134:
+ 747:../src/gd32f3x0_hal_init.c **** 
+ 748:../src/gd32f3x0_hal_init.c **** /*!
+ 749:../src/gd32f3x0_hal_init.c ****     \brief      USART1 deinitialization function
+ 750:../src/gd32f3x0_hal_init.c ****     \param[in]  none
+ 751:../src/gd32f3x0_hal_init.c ****     \param[out] none
+ 752:../src/gd32f3x0_hal_init.c ****     \retval     none
+ 753:../src/gd32f3x0_hal_init.c **** */
+ 754:../src/gd32f3x0_hal_init.c **** void msd_usart1_deinit(void)
+ 755:../src/gd32f3x0_hal_init.c **** {
+ 1658              		.loc 1 755 1
+ 1659              		.cfi_startproc
+ 1660              		@ args = 0, pretend = 0, frame = 0
+ 1661              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1662 0000 80B5     		push	{r7, lr}
+ 1663              		.cfi_def_cfa_offset 8
+ 1664              		.cfi_offset 7, -8
+ 1665              		.cfi_offset 14, -4
+ 1666 0002 00AF     		add	r7, sp, #0
+ 1667              		.cfi_def_cfa_register 7
+ 756:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_deinit local 0] begin */
+ 757:../src/gd32f3x0_hal_init.c **** 
+ 758:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_deinit local 0] end */
+ 759:../src/gd32f3x0_hal_init.c **** 
+ 760:../src/gd32f3x0_hal_init.c ****     hal_rcu_periph_clk_disable(RCU_USART1);
+ 1668              		.loc 1 760 5
+ 1669 0004 40F21170 		movw	r0, #1809
+ 1670 0008 FFF7FEFF 		bl	hal_rcu_periph_clk_disable
+ 761:../src/gd32f3x0_hal_init.c **** 
+ 762:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_2);
+ 1671              		.loc 1 762 5
+ 1672 000c 0421     		movs	r1, #4
+ 1673 000e 4FF09040 		mov	r0, #1207959552
+ 1674 0012 FFF7FEFF 		bl	hal_gpio_deinit
+ 763:../src/gd32f3x0_hal_init.c **** 
+ 764:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_4);
+ 1675              		.loc 1 764 5
+ 1676 0016 1021     		movs	r1, #16
+ 1677 0018 4FF09040 		mov	r0, #1207959552
+ 1678 001c FFF7FEFF 		bl	hal_gpio_deinit
+ 765:../src/gd32f3x0_hal_init.c **** 
+ 766:../src/gd32f3x0_hal_init.c ****     hal_gpio_deinit(GPIOA, GPIO_PIN_3);
+ 1679              		.loc 1 766 5
+ 1680 0020 0821     		movs	r1, #8
+ 1681 0022 4FF09040 		mov	r0, #1207959552
+ 1682 0026 FFF7FEFF 		bl	hal_gpio_deinit
+ 767:../src/gd32f3x0_hal_init.c **** 
+ 768:../src/gd32f3x0_hal_init.c ****     hal_usrt_deinit(&usrt1_info);
+ 1683              		.loc 1 768 5
+ 1684 002a 0248     		ldr	r0, .L50
+ 1685 002c FFF7FEFF 		bl	hal_usrt_deinit
+ 769:../src/gd32f3x0_hal_init.c **** 
+ 770:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_deinit local 1] begin */
+ 771:../src/gd32f3x0_hal_init.c **** 
+ 772:../src/gd32f3x0_hal_init.c ****     /* user code [usart1_deinit local 1] end */
+ 773:../src/gd32f3x0_hal_init.c **** }
+ 1686              		.loc 1 773 1
+ 1687 0030 00BF     		nop
+ 1688 0032 80BD     		pop	{r7, pc}
+ 1689              	.L51:
+ 1690              		.align	2
+ 1691              	.L50:
+ 1692 0034 00000000 		.word	usrt1_info
+ 1693              		.cfi_endproc
+ 1694              	.LFE134:
+ 1696              		.text
+ 1697              	.Letext0:
+ 1698              		.file 2 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1699              		.file 3 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1700              		.file 4 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1701              		.file 5 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1702              		.file 6 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1703              		.file 7 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-gc
+ 1704              		.file 8 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal.h"
+ 1705              		.file 9 "..\\firmware\\cmsis\\inc/core_cm4.h"
+ 1706              		.file 10 "..\\firmware\\cmsis\\inc/system_gd32f3x0.h"
+ 1707              		.file 11 "..\\firmware\\cmsis\\inc/gd32f3x0.h"
+ 1708              		.file 12 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_dma.h"
+ 1709              		.file 13 "e:\\gd32embeddedbuilder_v1.5.6_rel\\tools\\gnu tools arm embedded\\xpack-arm-none-eabi-g
+ 1710              		.file 14 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_gpio.h"
+ 1711              		.file 15 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_rcu.h"
+ 1712              		.file 16 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_exti.h"
+ 1713              		.file 17 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_sys.h"
+ 1714              		.file 18 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_adc.h"
+ 1715              		.file 19 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_spi.h"
+ 1716              		.file 20 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_usrt.h"
+ 1717              		.file 21 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_i2c.h"
+ 1718              		.file 22 "..\\firmware\\gd32f3x0_hal_peripheral\\Include/gd32f3x0_hal_timer.h"
+ 1719              		.file 23 "..\\inc/gd32f3x0_hal_init.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 gd32f3x0_hal_init.c
+                            *COM*:00000020 adc_info
+                            *COM*:00000054 i2c0_info
+                            *COM*:00000050 spi1_info
+                            *COM*:0000005c timer1_info
+                            *COM*:0000005c timer2_info
+                            *COM*:0000004c usrt1_info
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:22     .text.msd_system_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:30     .text.msd_system_init:00000000 msd_system_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:82     .text.msd_clock_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:89     .text.msd_clock_init:00000000 msd_clock_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:202    .text.msd_gpio_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:209    .text.msd_gpio_init:00000000 msd_gpio_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:429    .text.msd_gpio_init:0000016c $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:435    .text.msd_gpio_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:442    .text.msd_gpio_deinit:00000000 msd_gpio_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:505    .text.msd_gpio_deinit:00000078 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:511    .text.msd_adc_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:518    .text.msd_adc_init:00000000 msd_adc_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:594    .text.msd_adc_init:0000006c $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:599    .text.msd_adc_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:606    .text.msd_adc_deinit:00000000 msd_adc_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:634    .text.msd_adc_deinit:00000020 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:639    .text.msd_i2c0_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:646    .text.msd_i2c0_init:00000000 msd_i2c0_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:753    .text.msd_i2c0_init:0000009c $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:761    .text.msd_i2c0_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:768    .text.msd_i2c0_deinit:00000000 msd_i2c0_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:800    .text.msd_i2c0_deinit:00000028 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:806    .text.msd_spi1_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:813    .text.msd_spi1_init:00000000 msd_spi1_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:965    .text.msd_spi1_init:000000fc $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:972    .text.msd_spi1_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:979    .text.msd_spi1_deinit:00000000 msd_spi1_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1023   .text.msd_spi1_deinit:0000004c $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1029   .text.msd_timer1_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1036   .text.msd_timer1_init:00000000 msd_timer1_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1161   .text.msd_timer1_init:000000cc $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1167   .text.msd_timer1_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1174   .text.msd_timer1_deinit:00000000 msd_timer1_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1202   .text.msd_timer1_deinit:00000020 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1208   .text.msd_timer2_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1215   .text.msd_timer2_init:00000000 msd_timer2_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1448   .text.msd_timer2_init:00000178 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1455   .text.msd_timer2_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1462   .text.msd_timer2_deinit:00000000 msd_timer2_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1502   .text.msd_timer2_deinit:0000003c $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1508   .text.msd_usart1_init:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1515   .text.msd_usart1_init:00000000 msd_usart1_init
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1643   .text.msd_usart1_init:000000c4 $d
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1649   .text.msd_usart1_deinit:00000000 $t
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1656   .text.msd_usart1_deinit:00000000 msd_usart1_deinit
+C:\Users\zhangsx\AppData\Local\Temp\ccTpW3dN.s:1692   .text.msd_usart1_deinit:00000034 $d
+
+UNDEFINED SYMBOLS
+hal_rcu_periph_clk_enable
+hal_nvic_irq_priority_group_set
+hal_sys_debug_init
+hal_sys_timesource_init
+hal_nvic_set_priority
+hal_rcu_struct_init
+hal_rcu_osci_config
+hal_rcu_clock_config
+hal_rcu_periph_clock_config
+hal_gpio_struct_init
+hal_gpio_init
+hal_gpio_bit_reset
+hal_rcu_periph_clk_disable
+hal_gpio_deinit
+hal_adc_struct_init
+hal_adc_init
+hal_adc_deinit
+hal_i2c_struct_init
+hal_i2c_init
+hal_i2c_deinit
+hal_spi_struct_init
+hal_spi_init
+hal_spi_deinit
+hal_timer_struct_init
+hal_timer_init
+hal_timer_clock_source_config
+hal_timer_output_compare_config
+hal_timer_deinit
+hal_usrt_struct_init
+hal_usrt_init
+hal_usrt_deinit

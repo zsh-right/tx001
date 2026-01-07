@@ -1,0 +1,2 @@
+GD-Link GDB Server 1.6.5.35165
+Copyright (C) 2025 GigaDevice

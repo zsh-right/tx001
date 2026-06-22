@@ -88,6 +88,17 @@ void msd_system_init(void)
     hal_rcu_periph_clk_enable(RCU_CFGCMP);
     hal_nvic_irq_priority_group_set(NVIC_PRIGROUP_PRE4_SUB0);
     hal_sys_debug_init(SYS_DEBUG_SERIAL_WIRE);
+
+    hals_rcu_osci_on(RCU_IRC40K);
+    while(!(RCU_RSTSCK & RCU_RSTSCK_IRC40KSTB));
+
+    FWDGT_CTL = FWDGT_WRITEACCESS_ENABLE;
+    FWDGT_PSC = FWDGT_PSC_DIV256;
+    while(FWDGT_STAT & FWDGT_STAT_PUD);
+    FWDGT_RLD = 0xFFF;
+    while(FWDGT_STAT & FWDGT_STAT_RUD);
+    FWDGT_CTL = FWDGT_KEY_RELOAD;
+
     hal_sys_timesource_init(SYS_TIMEBASE_SOURCE_SYSTICK);
     hal_nvic_set_priority(NonMaskableInt_IRQn, 0, 0);
     hal_nvic_set_priority(SVCall_IRQn, 0, 0);

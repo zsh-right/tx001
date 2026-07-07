@@ -179,35 +179,26 @@ void msd_gpio_init(void)
     hal_rcu_periph_clk_enable(RCU_GPIOA);
 
     hal_gpio_struct_init(&gpio_init_parameter);
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
-    gpio_init_parameter.pull = GPIO_PULL_NONE;
-    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_3, &gpio_init_parameter);
 
-    gpio_init_parameter.mode = GPIO_MODE_INPUT;
-    gpio_init_parameter.pull = GPIO_PULL_NONE;
-    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_5, &gpio_init_parameter);
-
-    hal_gpio_bit_reset(GPIOB, GPIO_PIN_4);
+    hal_gpio_bit_reset(GPIOA, GPIO_PIN_15);
     gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
     gpio_init_parameter.pull = GPIO_PULL_NONE;
     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
     gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_4, &gpio_init_parameter);
+    hal_gpio_init(GPIOA, GPIO_PIN_15, &gpio_init_parameter);
 
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+    hal_gpio_bit_reset(GPIOB, GPIO_PIN_9);
+    gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
     gpio_init_parameter.pull = GPIO_PULL_NONE;
     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_2;
+    gpio_init_parameter.af = GPIO_AF_0;
     hal_gpio_init(GPIOB, GPIO_PIN_9, &gpio_init_parameter);
 
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
+    hal_gpio_bit_reset(GPIOB, GPIO_PIN_8);
+    gpio_init_parameter.mode = GPIO_MODE_OUTPUT_PP;
     gpio_init_parameter.pull = GPIO_PULL_NONE;
     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_2;
+    gpio_init_parameter.af = GPIO_AF_0;
     hal_gpio_init(GPIOB, GPIO_PIN_8, &gpio_init_parameter);
 
     hal_gpio_bit_reset(GPIOC, GPIO_PIN_13);
@@ -259,11 +250,7 @@ void msd_gpio_deinit(void)
     hal_rcu_periph_clk_disable(RCU_GPIOB);
     hal_rcu_periph_clk_disable(RCU_GPIOA);
 
-    hal_gpio_deinit(GPIOB, GPIO_PIN_3);
-
-    hal_gpio_deinit(GPIOB, GPIO_PIN_5);
-
-    hal_gpio_deinit(GPIOB, GPIO_PIN_4);
+    hal_gpio_deinit(GPIOA, GPIO_PIN_15);
 
     hal_gpio_deinit(GPIOB, GPIO_PIN_9);
 
@@ -383,7 +370,7 @@ void msd_i2c0_init(void)
     i2c0_init_parameter.own_address2 = 0x00;
     i2c0_init_parameter.general_call = I2C_GCEN_DISABLE;
     i2c0_init_parameter.no_stretch = I2C_SCLSTRETCH_DISABLE;
-    i2c0_init_parameter.clock_speed = 100000;
+    i2c0_init_parameter.clock_speed = 400000;
     hal_i2c_init(&i2c0_info, I2C0, &i2c0_init_parameter);
 
     /* user code [i2c0_init local 1] begin */
@@ -439,38 +426,26 @@ void msd_spi1_init(void)
     gpio_init_parameter.pull = GPIO_PULL_NONE;
     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
     gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_14, &gpio_init_parameter);
+    hal_gpio_init(GPIOA, GPIO_PIN_5, &gpio_init_parameter);
+
+    gpio_init_parameter.mode = GPIO_MODE_INPUT;
+    gpio_init_parameter.pull = GPIO_PULL_NONE;
+    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
+    gpio_init_parameter.af = GPIO_AF_0;
+    hal_gpio_init(GPIOA, GPIO_PIN_6, &gpio_init_parameter);
 
     gpio_init_parameter.mode = GPIO_MODE_AF_PP;
     gpio_init_parameter.pull = GPIO_PULL_NONE;
     gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
     gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_13, &gpio_init_parameter);
-
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
-    gpio_init_parameter.pull = GPIO_PULL_NONE;
-    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_0;
-    hal_gpio_init(GPIOB, GPIO_PIN_15, &gpio_init_parameter);
-
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
-    gpio_init_parameter.pull = GPIO_PULL_NONE;
-    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_6;
-    hal_gpio_init(GPIOA, GPIO_PIN_11, &gpio_init_parameter);
-
-    gpio_init_parameter.mode = GPIO_MODE_AF_PP;
-    gpio_init_parameter.pull = GPIO_PULL_NONE;
-    gpio_init_parameter.ospeed = GPIO_OSPEED_50MHZ;
-    gpio_init_parameter.af = GPIO_AF_6;
-    hal_gpio_init(GPIOA, GPIO_PIN_12, &gpio_init_parameter);
+    hal_gpio_init(GPIOA, GPIO_PIN_7, &gpio_init_parameter);
 
     hal_spi_struct_init(HAL_SPI_INIT_STRUCT, &spi1_init_parameter);
     hal_spi_struct_init(HAL_SPI_DEV_STRUCT, &spi1_info);
-    spi1_init_parameter.prescaler = SPI_PSC_4;
+    spi1_init_parameter.prescaler = SPI_PSC_8;
     spi1_init_parameter.clock_polarity_phase = SPI_CK_PL_LOW_PH_1EDGE;
     spi1_init_parameter.device_mode = SPI_MASTER;
-    spi1_init_parameter.trans_mode = SPI_TRANSMODE_QUADRECEIVE;
+    spi1_init_parameter.trans_mode = SPI_TRANSMODE_FULLDUPLEX;
     spi1_init_parameter.nss = SPI_NSS_SOFT;
     hal_spi_init(&spi1_info, SPI1, &spi1_init_parameter);
 
@@ -493,15 +468,11 @@ void msd_spi1_deinit(void)
 
     hal_rcu_periph_clk_disable(RCU_SPI1);
 
-    hal_gpio_deinit(GPIOB, GPIO_PIN_14);
+    hal_gpio_deinit(GPIOA, GPIO_PIN_5);
 
-    hal_gpio_deinit(GPIOB, GPIO_PIN_13);
+    hal_gpio_deinit(GPIOA, GPIO_PIN_6);
 
-    hal_gpio_deinit(GPIOB, GPIO_PIN_15);
-
-    hal_gpio_deinit(GPIOA, GPIO_PIN_11);
-
-    hal_gpio_deinit(GPIOA, GPIO_PIN_12);
+    hal_gpio_deinit(GPIOA, GPIO_PIN_7);
 
     hal_spi_deinit(&spi1_info);
 
